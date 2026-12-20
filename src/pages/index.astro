@@ -60,9 +60,6 @@ const socialLinks = [
     data-ai-state="idle"
     class="relative w-full min-h-[100dvh] lg:h-[100dvh] lg:overflow-hidden bg-[#FFF9F2] dark:bg-tokyo-bg text-[#1F1F1F] dark:text-tokyo-text flex flex-col justify-center pt-20 pb-6"
   >
-    <!-- Animated Architectural Dot-Grid Background -->
-    <div class="ai-dot-grid absolute inset-0 pointer-events-none"></div>
-
     <!-- Interactive Cursor Spotlight Layer -->
     <div class="ai-cursor-spotlight absolute inset-0 pointer-events-none"></div>
 
@@ -334,28 +331,6 @@ const socialLinks = [
       opacity: 1;
       transform: translateY(0);
       filter: blur(0);
-    }
-  }
-
-  /* Subtle Architectural Dot-Grid */
-  .ai-dot-grid {
-    background-image: radial-gradient(rgba(142, 134, 124, 0.32) 1px, transparent 1px);
-    background-size: 24px 24px;
-    mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, #000 40%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, #000 40%, transparent 100%);
-    animation: aiDotDrift 28s linear infinite;
-  }
-
-  html.dark .ai-dot-grid {
-    background-image: radial-gradient(rgba(204, 197, 185, 0.16) 1px, transparent 1px);
-  }
-
-  @keyframes aiDotDrift {
-    from {
-      background-position: 0 0;
-    }
-    to {
-      background-position: 48px 48px;
     }
   }
 
