@@ -86,8 +86,8 @@ const socialLinks = [
           <div
             id="hero-mascot-stage"
             data-state="idle"
-            class="hero-enter hidden lg:flex flex-col items-center justify-center mt-2 mb-6 w-full select-none"
-            style="animation-delay: 180ms;"
+            class="hero-enter-portrait hidden lg:flex flex-col items-center justify-center mt-2 mb-6 w-full select-none"
+            style="animation-delay: 160ms;"
           >
             <!-- Real Profile Photo Frame -->
             <div
@@ -123,13 +123,14 @@ const socialLinks = [
           </div>
 
           <!-- Social Link Pills (Desktop: directly below portrait, single row) -->
-          <div class="hero-enter hidden lg:flex flex-nowrap items-center justify-center gap-2" style="animation-delay: 260ms;">
-            {socialLinks.map((link) => (
+          <div class="hidden lg:flex flex-nowrap items-center justify-center gap-2">
+            {socialLinks.map((link, idx) => (
               <a
                 href={link.href}
                 target={link.external ? '_blank' : undefined}
                 rel={link.external ? 'noopener noreferrer' : undefined}
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 bg-white/90 dark:bg-tokyo-surface/85 text-[#4A4440] dark:text-tokyo-secondary border border-[#E8DFD5] dark:border-tokyo-secondary/20 hover:border-[#EB5E28] hover:text-[#EB5E28] dark:hover:border-tokyo-accent dark:hover:text-tokyo-accent hover:-translate-y-0.5 hover:shadow-sm transition-all"
+                style={`animation-delay: ${260 + idx * 50}ms;`}
+                class="hero-pill-enter inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 bg-white/90 dark:bg-tokyo-surface/85 text-[#4A4440] dark:text-tokyo-secondary border border-[#E8DFD5] dark:border-tokyo-secondary/20 hover:border-[#EB5E28] hover:text-[#EB5E28] dark:hover:border-tokyo-accent dark:hover:text-tokyo-accent hover:-translate-y-0.5 hover:shadow-sm transition-all"
               >
                 <Fragment set:html={link.icon} />
                 <span>{link.label}</span>
@@ -138,8 +139,8 @@ const socialLinks = [
           </div>
         </section>
 
-        <!-- RIGHT COLUMN (~60%): Elevated Interactive AI Agent Panel with Subtle Outer Aura -->
-        <section class="hero-enter flex-1 min-h-0 lg:flex-none lg:col-span-7 flex flex-col" style="animation-delay: 140ms;">
+        <!-- RIGHT COLUMN (~60%): Elevated Interactive AI Agent Panel with Luminous Aura -->
+        <section class="hero-enter-chat flex-1 min-h-0 lg:flex-none lg:col-span-7 flex flex-col" style="animation-delay: 160ms;">
           <div class="relative flex-1 min-h-0 flex flex-col lg:block">
             <!-- Soft Subtle Full-Perimeter Warm Aura Behind Card (Idle) -->
             <div class="ai-panel-aura absolute -inset-3 rounded-[28px] pointer-events-none"></div>
@@ -148,9 +149,9 @@ const socialLinks = [
             <!-- Crisp Razor-Thin Orange Light Beam Around Card Edge -->
             <div class="ai-thinking-ring absolute -inset-[2px] rounded-[18px] overflow-hidden pointer-events-none"></div>
 
-            <div class="relative z-10 flex flex-col flex-1 min-h-0 lg:h-[min(78vh,680px)] rounded-2xl bg-white dark:bg-tokyo-card border border-[#E8DFD5] dark:border-tokyo-secondary/20 shadow-[0_12px_36px_rgba(31,31,31,0.06)] dark:shadow-[0_14px_38px_rgba(0,0,0,0.45)] overflow-hidden">
+            <div class="relative z-10 flex flex-col flex-1 min-h-0 lg:h-[min(78vh,680px)] rounded-2xl bg-white dark:bg-tokyo-card border border-[#EB5E28]/25 dark:border-tokyo-accent/25 shadow-[0_24px_60px_-12px_rgba(31,31,31,0.13),0_8px_24px_-6px_rgba(235,94,40,0.14)] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.6),0_8px_24px_-6px_rgba(235,94,40,0.18)] overflow-hidden">
             <!-- Panel Header -->
-            <div class="relative z-10 flex items-center justify-between px-3.5 sm:px-5 py-2.5 sm:py-3.5 border-b border-[#E8DFD5] dark:border-tokyo-secondary/20 bg-[#FFF9F2]/95 dark:bg-tokyo-surface/95 backdrop-blur-sm shrink-0">
+            <div class="relative z-10 flex items-center justify-between px-3.5 sm:px-5 py-2.5 sm:py-3.5 border-b border-[#E8DFD5] dark:border-tokyo-secondary/20 bg-gradient-to-r from-[#FFF5EC]/95 via-[#FFF9F2]/95 to-[#FFF2E6]/95 dark:from-tokyo-surface/95 dark:via-tokyo-surface/95 dark:to-tokyo-card/95 backdrop-blur-sm shrink-0">
               <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
                 <div class="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#FFF3EC] dark:bg-tokyo-accent/20 border border-[#EB5E28]/30 ring-2 ring-[#EB5E28]/15 shadow-xs flex items-center justify-center shrink-0 overflow-hidden">
                   <img
@@ -203,25 +204,29 @@ const socialLinks = [
                     </span>
                     <span class="text-xs font-bold text-[#5C544E] dark:text-tokyo-secondary">Mark (AI)</span>
                   </div>
-                  <div class="rounded-2xl rounded-tl-sm px-3.5 sm:px-4 py-2.5 sm:py-3 text-[13px] sm:text-[14px] leading-[1.55] sm:leading-[1.6] bg-white dark:bg-tokyo-surface text-[#1A1816] dark:text-[#F5F2EE] border border-[#E2D8CE] dark:border-tokyo-secondary/25 shadow-2xs">
+                  <div
+                    id="home-ai-welcome-text"
+                    class="rounded-2xl rounded-tl-sm px-3.5 sm:px-4 py-2.5 sm:py-3 text-[13px] sm:text-[14px] leading-[1.55] sm:leading-[1.6] bg-white dark:bg-tokyo-surface text-[#1A1816] dark:text-[#F5F2EE] border border-[#E2D8CE] dark:border-tokyo-secondary/25 shadow-2xs min-h-[54px]"
+                  >
                     Hi! I'm <strong class="font-bold text-[#141210] dark:text-white">Mark</strong> — Senior Software Engineer &amp; Japan travel enthusiast. Pick a topic below or ask me anything!
                   </div>
                 </div>
 
                 <!-- 2x2 Topic Explorer Cards -->
-                <div class="space-y-2 sm:space-y-2.5">
+                <div id="home-ai-starter-grid" class="space-y-2 sm:space-y-2.5">
                   <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#736D65] dark:text-tokyo-secondary">
                     What would you like to explore?
                   </p>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 w-full">
-                    {starterCards.map((card) => (
+                    {starterCards.map((card, idx) => (
                       <button
                         type="button"
                         data-prompt={card.prompt}
-                        class="home-starter-card group flex items-center justify-between gap-3 px-3.5 py-2.5 sm:px-4 sm:py-3.5 rounded-xl bg-white dark:bg-tokyo-bg/75 border border-[#E2D8CE] dark:border-tokyo-secondary/20 hover:border-[#EB5E28] dark:hover:border-tokyo-accent hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+                        style={`--card-delay: ${idx * 65}ms;`}
+                        class="home-starter-card welcome-card-item group flex items-center justify-between gap-3 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-white dark:bg-tokyo-bg/75 border border-[#E2D8CE] dark:border-tokyo-secondary/20 hover:border-[#EB5E28] dark:hover:border-tokyo-accent hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
                       >
                         <span class="flex items-center gap-2.5 min-w-0">
-                          <span class="text-base shrink-0">{card.icon}</span>
+                          <span class="w-8 h-8 rounded-lg bg-[#FFF3EC] dark:bg-tokyo-accent/15 border border-[#EB5E28]/15 flex items-center justify-center text-base shrink-0 group-hover:scale-110 transition-transform">{card.icon}</span>
                           <span class="text-sm font-bold text-[#1A1816] dark:text-tokyo-text group-hover:text-[#EB5E28] dark:group-hover:text-tokyo-accent transition-colors truncate">
                             {card.title}
                           </span>
@@ -272,7 +277,7 @@ const socialLinks = [
               id="home-ai-form"
               class="p-2.5 sm:p-4 border-t border-[#E8DFD5]/80 dark:border-tokyo-secondary/15 bg-[#FFFDF9] dark:bg-tokyo-surface/70 shrink-0"
             >
-              <div class="flex items-center gap-2 p-1 sm:p-1.5 rounded-full bg-[#FFF9F2] dark:bg-tokyo-bg border border-[#E8DFD5] dark:border-tokyo-secondary/25 focus-within:border-[#EB5E28] focus-within:ring-4 focus-within:ring-[#EB5E28]/15 transition-all">
+              <div class="flex items-center gap-2 p-1 sm:p-1.5 rounded-full bg-white dark:bg-tokyo-bg border border-[#EB5E28]/30 dark:border-tokyo-secondary/30 shadow-[0_4px_16px_rgba(235,94,40,0.08)] focus-within:border-[#EB5E28] focus-within:ring-4 focus-within:ring-[#EB5E28]/15 transition-all">
                 <input
                   id="home-ai-input"
                   type="text"
@@ -318,12 +323,32 @@ const socialLinks = [
 </Layout>
 
 <style is:global>
-  /* Staggered Blur-to-Crisp Entrance */
+  /* Choreographed First-Load Entrance Animations */
   .hero-enter {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(22px);
     filter: blur(4px);
-    animation: heroEnterReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: heroEnterReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .hero-enter-portrait {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+    filter: blur(4px);
+    animation: heroPortraitReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .hero-enter-chat {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+    filter: blur(4px);
+    animation: heroChatReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .hero-pill-enter {
+    opacity: 0;
+    transform: translateY(12px) scale(0.94);
+    animation: heroPillReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   @keyframes heroEnterReveal {
@@ -331,6 +356,61 @@ const socialLinks = [
       opacity: 1;
       transform: translateY(0);
       filter: blur(0);
+    }
+  }
+
+  @keyframes heroPortraitReveal {
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes heroChatReveal {
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes heroPillReveal {
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  /* Staggered Starter Card Reveal After Welcome Greeting Types In */
+  #home-ai-starter-grid.welcome-cards-pending {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #home-ai-starter-grid.welcome-cards-pending .welcome-card-item {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  #home-ai-starter-grid.welcome-cards-ready {
+    opacity: 1;
+    transition: opacity 0.25s ease;
+  }
+
+  #home-ai-starter-grid.welcome-cards-ready .welcome-card-item {
+    animation: welcomeCardPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--card-delay, 0ms);
+  }
+
+  @keyframes welcomeCardPop {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
   }
 
@@ -413,6 +493,20 @@ const socialLinks = [
     transform: translate(-50%, -50%) rotate(45deg);
     animation: aiThinkingOrbit 2.8s linear infinite;
     animation-play-state: paused;
+  }
+
+  #home-ai-studio[data-intro-sweep="true"] .ai-thinking-ring::before,
+  #home-ai-studio[data-intro-sweep="true"] .ai-thinking-glow::before {
+    animation: aiIntroSweep 1.5s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+  }
+
+  @keyframes aiIntroSweep {
+    from {
+      transform: translate(-50%, -50%) rotate(-315deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
   }
 
   #home-ai-studio[data-ai-state="thinking"] .ai-thinking-ring {
@@ -521,15 +615,6 @@ const socialLinks = [
   .ai-actions-reveal {
     animation: aiActionFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-enter {
-      animation: none !important;
-      opacity: 1 !important;
-      transform: none !important;
-      filter: none !important;
-    }
-  }
 </style>
 
 <script>
@@ -564,6 +649,8 @@ const socialLinks = [
     const proxyUrl = (studio.dataset.proxyUrl || '').trim();
     const messagesEl = document.getElementById('home-ai-messages');
     const welcomeEl = document.getElementById('home-ai-welcome');
+    const welcomeTextEl = document.getElementById('home-ai-welcome-text');
+    const starterGridEl = document.getElementById('home-ai-starter-grid');
     const form = document.getElementById('home-ai-form') as HTMLFormElement | null;
     const input = document.getElementById('home-ai-input') as HTMLInputElement | null;
     const sendBtn = document.getElementById('home-ai-send') as HTMLButtonElement | null;
@@ -571,6 +658,12 @@ const socialLinks = [
     const navBanner = document.getElementById('home-ai-nav-banner');
     const navCancelBtn = document.getElementById('home-ai-nav-cancel');
     const navNowBtn = document.getElementById('home-ai-nav-now');
+
+    // Trigger one-shot 360° luminous aura sweep on page entry, settling in the top-right corner
+    studio.dataset.introSweep = 'true';
+    const introSweepTimer = setTimeout(() => {
+      delete studio.dataset.introSweep;
+    }, 1550);
 
     // Profile Showcase elements
     const mascotStage = document.getElementById('hero-mascot-stage');
@@ -723,16 +816,55 @@ const socialLinks = [
       return el;
     };
 
-    // Hydrate existing session history if returning from a subpage
+    const WELCOME_GREETING =
+      "Hi! I'm **Mark** — Senior Software Engineer & Japan travel enthusiast. Pick a topic below or ask me anything!";
+
+    let stopWelcomeStream: (() => void) | null = null;
+
+    // Rotating lively placeholders when input is idle
+    const placeholders = [
+      'Ask about my Golang & AI work...',
+      "Say 'Take me to Projects'...",
+      'Ask about my Japan travels...',
+    ];
+    let placeholderIdx = 0;
+    const placeholderTimer = setInterval(() => {
+      if (document.activeElement === input || input.value.length > 0) return;
+      placeholderIdx = (placeholderIdx + 1) % placeholders.length;
+      input.placeholder = placeholders[placeholderIdx];
+    }, 3500);
+
+    // Hydrate existing session history if returning from a subpage,
+    // otherwise live-type Mark's welcome greeting and stagger-pop the 4 topic cards
     if (history.length > 0) {
       welcomeEl?.classList.add('hidden');
       history.forEach((m) => renderBubble(m, false));
+    } else if (welcomeTextEl && starterGridEl) {
+      starterGridEl.classList.add('welcome-cards-pending');
+      welcomeTextEl.innerHTML = '';
+      setTimeout(() => {
+        if (history.length > 0 || welcomeEl?.classList.contains('hidden')) return;
+        stopWelcomeStream = streamMarkdownReply(
+          welcomeTextEl,
+          WELCOME_GREETING,
+          () => {},
+          () => {
+            stopWelcomeStream = null;
+            starterGridEl.classList.remove('welcome-cards-pending');
+            starterGridEl.classList.add('welcome-cards-ready');
+          }
+        );
+      }, 420);
     }
 
     const sendMessage = async (text: string) => {
       const trimmed = text.trim();
       if (!trimmed || isLoading) return;
 
+      if (stopWelcomeStream) {
+        stopWelcomeStream();
+        stopWelcomeStream = null;
+      }
       cancelAutoNav();
       welcomeEl?.classList.add('hidden');
 
@@ -818,10 +950,19 @@ const socialLinks = [
         stopActiveStream();
         stopActiveStream = null;
       }
+      if (stopWelcomeStream) {
+        stopWelcomeStream();
+        stopWelcomeStream = null;
+      }
       cancelAutoNav();
       history = [];
       clearChatHistory();
       messagesEl.querySelectorAll('[data-chat-bubble="true"]').forEach((el) => el.remove());
+      if (welcomeTextEl) welcomeTextEl.innerHTML = formatSafeMarkdown(WELCOME_GREETING);
+      if (starterGridEl) {
+        starterGridEl.classList.remove('welcome-cards-pending');
+        starterGridEl.classList.add('welcome-cards-ready');
+      }
       welcomeEl?.classList.remove('hidden');
       setMascotState('idle');
     });
@@ -840,6 +981,10 @@ const socialLinks = [
     document.addEventListener(
       'astro:before-swap',
       () => {
+        clearTimeout(introSweepTimer);
+        clearInterval(placeholderTimer);
+        if (stopWelcomeStream) stopWelcomeStream();
+        if (stopActiveStream) stopActiveStream();
         cancelAutoNav();
       },
       { once: true }
