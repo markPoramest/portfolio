@@ -59,6 +59,14 @@ export function escapeHtml(text: string): string {
 
 export function formatSafeMarkdown(raw: string): string {
   let html = escapeHtml(raw);
+  const linkPlaceholders: string[] = [];
+  const stashLink = (anchorHtml: string): string => {
+    const idx = linkPlaceholders.length;
+    linkPlaceholders.push(anchorHtml);
+    return `\u0000LINK_${idx}\u0000`;
+  };
+  const linkClass =
+    'inline-flex items-center gap-0.5 font-semibold text-[#D94E18] dark:text-tokyo-accent underline decoration-[#EB5E28]/50 underline-offset-2 hover:decoration-[#EB5E28]';
 
   html = html.replace(
     /`([^`]+)`/g,
@@ -70,30 +78,32 @@ export function formatSafeMarkdown(raw: string): string {
     '<strong class="font-bold text-[#141210] dark:text-white">$1</strong>'
   );
 
-  // Markdown links [label](https://...)
-  html = html.replace(
-    /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
-    '<a href="$2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 font-semibold text-[#D94E18] dark:text-tokyo-accent underline decoration-[#EB5E28]/50 underline-offset-2 hover:decoration-[#EB5E28]">$1<span aria-hidden="true" class="text-[11px] no-underline">↗</span></a>'
+  // 1. Markdown links [label](https://...) — stashed so later regexes never touch href attributes
+  html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_m, label, url) =>
+    stashLink(
+      `<a href="${url}" target="_blank" rel="noopener noreferrer" class="${linkClass}">${label}<span aria-hidden="true" class="text-[11px] no-underline">↗</span></a>`
+    )
   );
 
-  // Full URLs (https://...) not already inside an anchor tag
-  html = html.replace(
-    /(?<!href="|">)(https?:\/\/[^\s<)]+)/g,
-    (match) => {
-      const cleanUrl = match.replace(/[.,!?;:]+$/, '');
-      const trailing = match.slice(cleanUrl.length);
-      const display = cleanUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
-      return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 font-semibold text-[#D94E18] dark:text-tokyo-accent underline decoration-[#EB5E28]/50 underline-offset-2 hover:decoration-[#EB5E28] break-all">${display}<span aria-hidden="true" class="text-[11px] no-underline">↗</span></a>${trailing}`;
-    }
-  );
+  // 2. Full URLs (https://...)
+  html = html.replace(/(https?:\/\/[^\s<)]+)/g, (match) => {
+    const cleanUrl = match.replace(/[.,!?;:]+$/, '');
+    const trailing = match.slice(cleanUrl.length);
+    const display = cleanUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+    return `${stashLink(
+      `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="${linkClass} break-all">${display}<span aria-hidden="true" class="text-[11px] no-underline">↗</span></a>`
+    )}${trailing}`;
+  });
 
-  // Bare domain links (e.g., plan.marknonihontabi.com, mapgen.marknonihontabi.com, github.com/...)
+  // 3. Bare domain links (e.g., plan.marknonihontabi.com, github.com/...)
   html = html.replace(
-    /(?<![/@"'\w>])((?:plan|mapgen)\.marknonihontabi\.com(?:\/[^\s<)]*)?|(?:github\.com|linkedin\.com|facebook\.com|youtube\.com|tiktok\.com|medium\.com)\/[^\s<)]+)/gi,
+    /(?<![/@"'\w.>])((?:plan|mapgen)\.marknonihontabi\.com(?:\/[^\s<)]*)?|(?:www\.)?(?:github\.com|linkedin\.com|facebook\.com|youtube\.com|tiktok\.com|medium\.com)\/[^\s<)]+)/gi,
     (match) => {
       const clean = match.replace(/[.,!?;:]+$/, '');
       const trailing = match.slice(clean.length);
-      return `<a href="https://${clean}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 font-semibold text-[#D94E18] dark:text-tokyo-accent underline decoration-[#EB5E28]/50 underline-offset-2 hover:decoration-[#EB5E28] break-all">${clean}<span aria-hidden="true" class="text-[11px] no-underline">↗</span></a>${trailing}`;
+      return `${stashLink(
+        `<a href="https://${clean}" target="_blank" rel="noopener noreferrer" class="${linkClass} break-all">${clean}<span aria-hidden="true" class="text-[11px] no-underline">↗</span></a>`
+      )}${trailing}`;
     }
   );
 
@@ -106,7 +116,8 @@ export function formatSafeMarkdown(raw: string): string {
     return line;
   });
 
-  return formattedLines.join('<br />').replace(/(<br \/>){3,}/g, '<br /><br />');
+  const joined = formattedLines.join('<br />').replace(/(<br \/>){3,}/g, '<br /><br />');
+  return joined.replace(/\u0000LINK_(\d+)\u0000/g, (_m, i) => linkPlaceholders[Number(i)] || '');
 }
 
 export function getRouteIcon(path: string): string {
