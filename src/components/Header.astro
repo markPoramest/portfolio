@@ -3,6 +3,7 @@ import ThemeToggle from "./ThemeToggle.astro";
 
 const navLinks = [
   { href: "/portfolio", text: "Home" },
+  { href: "/portfolio/about", text: "About" },
   { href: "/portfolio/work", text: "Work" },
   { href: "/portfolio/projects", text: "Projects" },
   { href: "/portfolio/skill", text: "Skills" },
@@ -11,34 +12,34 @@ const navLinks = [
 ];
 ---
 
-<header id="main-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
-  <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+<header id="main-header" class="fixed top-0 left-0 w-full z-50 bg-[#FFF9F2]/85 dark:bg-tokyo-bg/85 backdrop-blur-md border-b border-[#E8DFD5]/70 dark:border-tokyo-secondary/15 transition-all duration-300">
+  <nav class="container mx-auto px-6 py-3.5 flex justify-between items-center">
     <a
       href="/portfolio"
-      class="text-xl font-bold text-wabi-text dark:text-tokyo-text hover:text-wabi-accent dark:hover:text-tokyo-accent transition-colors"
+      class="text-lg sm:text-xl font-bold tracking-tight text-[#1F1F1F] dark:text-tokyo-text hover:text-[#EB5E28] dark:hover:text-tokyo-accent transition-colors whitespace-nowrap"
     >
-      My Portfolio
+      Mark Poramest
     </a>
 
-    <div class="hidden md:flex items-center space-x-8">
+    <div class="hidden md:flex items-center space-x-7 lg:space-x-8">
       {
         navLinks.map((link) => (
           <a
             href={link.href}
-            class="nav-link relative text-wabi-text dark:text-tokyo-text hover:text-wabi-accent dark:hover:text-tokyo-accent transition-colors group"
+            class="nav-link relative text-sm font-semibold text-[#1F1F1F]/80 dark:text-tokyo-text/85 hover:text-[#EB5E28] dark:hover:text-tokyo-accent transition-colors group whitespace-nowrap py-1"
           >
             {link.text}
-            <span class="absolute -bottom-1 left-0 w-full h-0.5 bg-wabi-accent dark:bg-tokyo-accent transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out" />
+            <span class="absolute -bottom-0.5 left-0 w-full h-0.5 bg-[#EB5E28] dark:bg-tokyo-accent transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out rounded-full" />
           </a>
         ))
       }
     </div>
 
-    <div class="flex items-center gap-4">
+    <div class="flex items-center gap-3 sm:gap-4">
       <a
         href="/portfolio/file/poramest-cv.pdf"
         download
-        class="hidden sm:inline-block bg-wabi-accent text-wabi-bg dark:bg-tokyo-accent dark:text-tokyo-bg font-bold py-2 px-4 rounded-lg hover:opacity-90 transition-opacity"
+        class="hidden sm:inline-flex items-center gap-1.5 bg-[#EB5E28] text-white text-sm font-bold py-2 px-5 rounded-full hover:bg-[#d9501c] shadow-sm shadow-[#EB5E28]/25 hover:shadow-md hover:shadow-[#EB5E28]/35 transition-all whitespace-nowrap"
       >
         Download CV
       </a>

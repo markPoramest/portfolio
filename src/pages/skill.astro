@@ -5,11 +5,12 @@ const skills = {
   "Programming": ["Go", "Java", "Node Js", "Flutter", "React"],
   "Databases": ["PostgreSQL", "CouchDB", "MongoDB", "Redis"],
   "DevOps & Infrastructure": ["Docker", "Kubernetes", "Grafana", "Jenkins"],
-  "Testing": ["Robot Framework", "Playwright","JMeter"]
+  "AI Engineering": ["AI Agent Development", "MCP (Model Context Protocol) Tooling", "Agent Skills"],
+  "Testing": ["Robot Framework", "Playwright", "JMeter"]
 };
 ---
 
-<Layout title="Skills | Your Name">
+<Layout title="Skills | Mark Poramest">
   <!-- Subtle background pattern -->
   <div class="relative w-full min-h-screen overflow-hidden">
     <div class="absolute inset-0 pointer-events-none opacity-20 dark:opacity-10" style="background-image: radial-gradient(circle at 2px 2px, var(--tw-prose-body) 1px, transparent 0); background-size: 32px 32px;"></div>
@@ -33,7 +34,7 @@ const skills = {
           Technical Expertise
         </h2>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 max-w-6xl mx-auto">
 
           <!-- Programming Skills Card -->
           <div class="group bg-wabi-bg dark:bg-white/5 border border-wabi-secondary/20 dark:border-tokyo-secondary/20 rounded-xl p-8 hover:border-wabi-accent dark:hover:border-tokyo-accent transition-all duration-300 hover:-translate-y-2 shadow-sm hover:shadow-xl dark:shadow-none relative overflow-hidden animate-on-scroll" style="transition-delay: 200ms;">
@@ -71,6 +72,20 @@ const skills = {
               {skills["DevOps & Infrastructure"].map(item => (
                 <li class="flex items-center text-sm text-wabi-secondary dark:text-tokyo-secondary group-hover:text-wabi-text dark:group-hover:text-tokyo-text transition-colors">
                   <span class="w-1.5 h-1.5 rounded-full bg-wabi-accent dark:bg-tokyo-accent mr-3"></span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- AI Engineering Card -->
+          <div class="group bg-wabi-bg dark:bg-white/5 border border-wabi-secondary/20 dark:border-tokyo-secondary/20 rounded-xl p-8 hover:border-wabi-accent dark:hover:border-tokyo-accent transition-all duration-300 hover:-translate-y-2 shadow-sm hover:shadow-xl dark:shadow-none relative overflow-hidden animate-on-scroll" style="transition-delay: 450ms;">
+             <div class="absolute top-0 right-0 w-20 h-20 bg-wabi-accent/5 dark:bg-tokyo-accent/10 rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-150"></div>
+            <h3 class="font-bold text-xl mb-4 text-wabi-text dark:text-tokyo-text">AI Engineering</h3>
+            <ul class="space-y-2">
+              {skills["AI Engineering"].map(item => (
+                <li class="flex items-center text-sm text-wabi-secondary dark:text-tokyo-secondary group-hover:text-wabi-text dark:group-hover:text-tokyo-text transition-colors">
+                  <span class="w-1.5 h-1.5 rounded-full bg-wabi-accent dark:bg-tokyo-accent mr-3 shrink-0"></span>
                   {item}
                 </li>
               ))}

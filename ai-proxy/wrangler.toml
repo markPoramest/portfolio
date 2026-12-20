@@ -1,0 +1,11 @@
+name = "portfolio-ai-agent"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[observability]
+enabled = true
+
+[vars]
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+# Optional: comma-separated extra allowed origins (in addition to markporamest.github.io & localhost:4321)
+# ALLOWED_ORIGINS = "https://yourdomain.com"
