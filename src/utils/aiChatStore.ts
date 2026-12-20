@@ -62,26 +62,46 @@ export function formatSafeMarkdown(raw: string): string {
 
   html = html.replace(
     /`([^`]+)`/g,
-    '<code class="px-1 py-0.5 rounded bg-wabi-secondary/15 dark:bg-tokyo-secondary/20 text-xs font-mono">$1</code>'
+    '<code class="px-1.5 py-0.5 rounded bg-[#F5EFEA] dark:bg-tokyo-secondary/20 text-[#1A1816] dark:text-tokyo-text text-xs font-mono font-medium">$1</code>'
   );
 
-  html = html.replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold">$1</strong>');
+  html = html.replace(
+    /\*\*([^*]+)\*\*/g,
+    '<strong class="font-bold text-[#141210] dark:text-white">$1</strong>'
+  );
 
+  // Markdown links [label](https://...)
   html = html.replace(
     /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
-    '<a href="$2" target="_blank" rel="noopener noreferrer" class="underline text-wabi-accent dark:text-tokyo-accent hover:opacity-80">$1</a>'
+    '<a href="$2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 font-semibold text-[#D94E18] dark:text-tokyo-accent underline decoration-[#EB5E28]/50 underline-offset-2 hover:decoration-[#EB5E28]">$1<span aria-hidden="true" class="text-[11px] no-underline">↗</span></a>'
   );
 
+  // Full URLs (https://...) not already inside an anchor tag
   html = html.replace(
-    /(?<!href=")(https?:\/\/[^\s<)]+)/g,
-    '<a href="$1" target="_blank" rel="noopener noreferrer" class="underline text-wabi-accent dark:text-tokyo-accent hover:opacity-80 break-all">$1</a>'
+    /(?<!href="|">)(https?:\/\/[^\s<)]+)/g,
+    (match) => {
+      const cleanUrl = match.replace(/[.,!?;:]+$/, '');
+      const trailing = match.slice(cleanUrl.length);
+      const display = cleanUrl.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+      return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 font-semibold text-[#D94E18] dark:text-tokyo-accent underline decoration-[#EB5E28]/50 underline-offset-2 hover:decoration-[#EB5E28] break-all">${display}<span aria-hidden="true" class="text-[11px] no-underline">↗</span></a>${trailing}`;
+    }
+  );
+
+  // Bare domain links (e.g., plan.marknonihontabi.com, mapgen.marknonihontabi.com, github.com/...)
+  html = html.replace(
+    /(?<![/@"'\w>])((?:plan|mapgen)\.marknonihontabi\.com(?:\/[^\s<)]*)?|(?:github\.com|linkedin\.com|facebook\.com|youtube\.com|tiktok\.com|medium\.com)\/[^\s<)]+)/gi,
+    (match) => {
+      const clean = match.replace(/[.,!?;:]+$/, '');
+      const trailing = match.slice(clean.length);
+      return `<a href="https://${clean}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 font-semibold text-[#D94E18] dark:text-tokyo-accent underline decoration-[#EB5E28]/50 underline-offset-2 hover:decoration-[#EB5E28] break-all">${clean}<span aria-hidden="true" class="text-[11px] no-underline">↗</span></a>${trailing}`;
+    }
   );
 
   const lines = html.split('\n');
   const formattedLines = lines.map((line) => {
     const trimmed = line.trim();
     if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
-      return `<div class="flex gap-1.5 mt-1"><span class="text-wabi-accent dark:text-tokyo-accent shrink-0">•</span><span>${trimmed.slice(2)}</span></div>`;
+      return `<div class="flex gap-2 mt-1.5"><span class="text-[#EB5E28] dark:text-tokyo-accent font-bold shrink-0">•</span><span>${trimmed.slice(2)}</span></div>`;
     }
     return line;
   });
@@ -100,35 +120,69 @@ export function getRouteIcon(path: string): string {
   return '✨';
 }
 
-export function renderInlinePreviewCardsHtml(actions: NavAction[] = []): string {
+function renderRichProjectsCardHtml(): string {
+  return `
+    <div class="w-full p-3.5 rounded-xl bg-[#FFF9F2] dark:bg-tokyo-bg/80 border border-[#E8DFD5] dark:border-tokyo-secondary/20 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-[#EB5E28]">Featured Projects</span>
+        <a href="/portfolio/projects" class="text-[11px] font-bold text-[#EB5E28] hover:underline">View All →</a>
+      </div>
+      <div class="grid grid-cols-1 gap-2">
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white dark:bg-tokyo-surface border border-[#E8DFD5] dark:border-tokyo-secondary/20 hover:border-[#EB5E28]/60 transition-colors">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-[#1A1816] dark:text-tokyo-text truncate">🗾 Japan Trip Planner</div>
+            <div class="text-[11px] text-[#5C544E] dark:text-tokyo-secondary mt-0.5 truncate">Daily timelines, JPY⇄THB budget &amp; split bills</div>
+          </div>
+          <a
+            href="https://plan.marknonihontabi.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#EB5E28] text-white text-[11px] font-bold hover:bg-[#d9501c] transition-colors shadow-2xs"
+          >
+            <span>Live Demo</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white dark:bg-tokyo-surface border border-[#E8DFD5] dark:border-tokyo-secondary/20 hover:border-[#EB5E28]/60 transition-colors">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-[#1A1816] dark:text-tokyo-text truncate">🎬 Map Animation Generator</div>
+            <div class="text-[11px] text-[#5C544E] dark:text-tokyo-secondary mt-0.5 truncate">3D Japan travel route video creator for YouTube</div>
+          </div>
+          <a
+            href="https://mapgen.marknonihontabi.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#EB5E28] text-white text-[11px] font-bold hover:bg-[#d9501c] transition-colors shadow-2xs"
+          >
+            <span>Live Demo</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+export function renderInlinePreviewCardsHtml(
+  actions: NavAction[] = [],
+  replyContent = ''
+): string {
   const validActions = Array.isArray(actions)
     ? actions.filter((a) => a && typeof a.path === 'string' && a.path.startsWith('/portfolio'))
     : [];
 
-  if (validActions.length === 0) return '';
+  const mentionsProjects =
+    /japan trip planner|map animation generator|plan\.marknonihontabi\.com|mapgen\.marknonihontabi\.com/i.test(
+      replyContent
+    );
 
-  // Render at most 1 compact rich preview card for the primary action
+  // Render at most 1 compact rich preview card for the primary action (or auto-detected projects)
   const primary = validActions[0];
-  if (primary.path === '/portfolio/projects') {
-    return `
-      <div class="w-full p-3.5 rounded-xl bg-[#FFF9F2] dark:bg-tokyo-bg/80 border border-[#E8DFD5] dark:border-tokyo-secondary/20 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-[#EB5E28]">Featured Projects</span>
-          <a href="/portfolio/projects" class="text-[11px] font-bold text-[#EB5E28] hover:underline">View All →</a>
-        </div>
-        <div class="grid grid-cols-1 gap-2">
-          <a href="https://plan.marknonihontabi.com/" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-lg bg-white dark:bg-tokyo-surface border border-[#E8DFD5] dark:border-tokyo-secondary/20 hover:border-[#EB5E28] transition-colors">
-            <div class="text-xs font-bold text-[#1F1F1F] dark:text-tokyo-text truncate">Japan Trip Planner</div>
-            <div class="text-[11px] text-[#736D65] dark:text-tokyo-secondary mt-0.5">Timelines, JPY⇄THB &amp; split bills</div>
-          </a>
-          <a href="https://mapgen.marknonihontabi.com/" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-lg bg-white dark:bg-tokyo-surface border border-[#E8DFD5] dark:border-tokyo-secondary/20 hover:border-[#EB5E28] transition-colors">
-            <div class="text-xs font-bold text-[#1F1F1F] dark:text-tokyo-text truncate">Map Animation Generator</div>
-            <div class="text-[11px] text-[#736D65] dark:text-tokyo-secondary mt-0.5">3D travel route video creator</div>
-          </a>
-        </div>
-      </div>
-    `;
+  if (primary?.path === '/portfolio/projects' || (mentionsProjects && !primary)) {
+    return renderRichProjectsCardHtml();
   }
+
+  if (!primary) return '';
 
   if (primary.path.startsWith('/portfolio/work')) {
     return `
@@ -160,7 +214,7 @@ export function renderInlinePreviewCardsHtml(actions: NavAction[] = []): string 
       <div class="w-full p-3.5 rounded-xl bg-[#FFF9F2] dark:bg-tokyo-bg/80 border border-[#E8DFD5] dark:border-tokyo-secondary/20 space-y-2">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-bold uppercase tracking-wider text-[#EB5E28]">🗾 Japan Travel Footprint</span>
-          <a href="/portfolio/passions" class="text-[11px] font-bold text-[#EB5E28] hover:underline">Open Map →</a>
+          <a href="/portfolio/passions" class="text-[11px] font-bold text-[#EB5E28] hover:underline">Explore Passions →</a>
         </div>
         <div class="flex items-center justify-between text-xs">
           <span class="font-bold text-[#1F1F1F] dark:text-tokyo-text">31 of 47 Prefectures • 11 Trips</span>
@@ -213,7 +267,10 @@ export function renderInlinePreviewCardsHtml(actions: NavAction[] = []): string 
   return '';
 }
 
-export function renderNavActionsHtml(actions: NavAction[] = []): string {
+export function renderNavActionsHtml(
+  actions: NavAction[] = [],
+  replyContent = ''
+): string {
   const validActions = Array.isArray(actions)
     ? actions.filter(
         (a) =>
@@ -225,22 +282,32 @@ export function renderNavActionsHtml(actions: NavAction[] = []): string {
       )
     : [];
 
-  if (validActions.length === 0) return '';
+  const previewCard = renderInlinePreviewCardsHtml(validActions, replyContent);
 
-  const previewCard = renderInlinePreviewCardsHtml(validActions);
+  if (validActions.length === 0 && !previewCard) return '';
 
-  const pills = `<div class="flex flex-wrap gap-2">${validActions
-    .map(
-      (a) =>
-        `<a href="${escapeHtml(a.path)}"${
-          a.download ? ' download' : ''
-        } class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#FFF3EC] dark:bg-tokyo-accent/20 text-[#EB5E28] dark:text-tokyo-accent border border-[#EB5E28]/30 hover:bg-[#EB5E28] hover:text-white dark:hover:bg-tokyo-accent dark:hover:text-white transition-all shadow-2xs"><span>${getRouteIcon(
-          a.path
-        )}</span><span>${escapeHtml(
-          a.label
-        )}</span><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>`
-    )
-    .join('')}</div>`;
+  // Avoid showing a duplicate bottom pill for the same route already linked inside the Rich Card
+  const primaryCoveredByCard =
+    Boolean(previewCard) && validActions.length > 0 ? validActions[0].path : null;
+  const remainingActions = primaryCoveredByCard
+    ? validActions.filter((a) => a.path !== primaryCoveredByCard)
+    : validActions;
+
+  const pills =
+    remainingActions.length > 0
+      ? `<div class="flex flex-wrap gap-2">${remainingActions
+          .map(
+            (a) =>
+              `<a href="${escapeHtml(a.path)}"${
+                a.download ? ' download' : ''
+              } class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#FFF3EC] dark:bg-tokyo-accent/20 text-[#EB5E28] dark:text-tokyo-accent border border-[#EB5E28]/30 hover:bg-[#EB5E28] hover:text-white dark:hover:bg-tokyo-accent dark:hover:text-white transition-all shadow-2xs"><span>${getRouteIcon(
+                a.path
+              )}</span><span>${escapeHtml(
+                a.label
+              )}</span><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>`
+          )
+          .join('')}</div>`
+      : '';
 
   return `${previewCard}${pills}`;
 }
@@ -290,4 +357,68 @@ export async function sendToPortfolioAI(
     };
   }
   return data;
+}
+
+function segmentGraphemes(text: string): string[] {
+  const SegmenterCtor = (Intl as unknown as {
+    Segmenter?: new (
+      locales?: string | string[],
+      options?: { granularity: 'grapheme' }
+    ) => { segment: (input: string) => Iterable<{ segment: string }> };
+  }).Segmenter;
+
+  if (SegmenterCtor) {
+    const segmenter = new SegmenterCtor(undefined, { granularity: 'grapheme' });
+    return Array.from(segmenter.segment(text), (s) => s.segment);
+  }
+  return Array.from(text);
+}
+
+export function streamMarkdownReply(
+  targetEl: HTMLElement,
+  rawMarkdown: string,
+  onTick?: () => void,
+  onDone?: () => void
+): () => void {
+  if (!rawMarkdown) {
+    targetEl.innerHTML = '';
+    onDone?.();
+    return () => {};
+  }
+
+  // Always stream smoothly by grapheme so Thai, Japanese, emojis & English type out naturally
+  const graphemes = segmentGraphemes(rawMarkdown);
+  const stepSize = graphemes.length > 600 ? 3 : 2;
+  let idx = 0;
+  let cancelled = false;
+  let timer: ReturnType<typeof setTimeout> | null = null;
+
+  const tick = () => {
+    if (cancelled) return;
+    idx = Math.min(graphemes.length, idx + stepSize);
+    const partial = graphemes.slice(0, idx).join('');
+    const isComplete = idx >= graphemes.length;
+
+    targetEl.innerHTML =
+      formatSafeMarkdown(partial) +
+      (isComplete
+        ? ''
+        : '<span class="ai-stream-caret inline-block w-1.5 h-3.5 ml-0.5 align-middle rounded-xs bg-[#EB5E28]"></span>');
+
+    onTick?.();
+
+    if (isComplete) {
+      onDone?.();
+      return;
+    }
+
+    timer = setTimeout(tick, 18);
+  };
+
+  tick();
+
+  return () => {
+    cancelled = true;
+    if (timer) clearTimeout(timer);
+  };
 }

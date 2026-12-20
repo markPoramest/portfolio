@@ -6,31 +6,50 @@ const starterCards = [
   {
     icon: '👤',
     title: 'Profile & Career',
-    prompt: 'Tell me about your profile, education, languages, and career experience.',
+    prompt: 'Tell me about yourself and your career journey.',
   },
   {
     icon: '⚡',
     title: 'Tech Stack & AI',
-    prompt: 'What is your tech stack, AI/MCP skills, and language certifications?',
+    prompt: 'What tech stack and AI skills do you work with?',
   },
   {
     icon: '🚀',
     title: 'My Projects',
-    prompt: 'Show me your featured projects and what they do.',
+    prompt: 'What projects have you built?',
   },
   {
     icon: '🗾',
     title: 'Passion for Japan',
-    prompt: 'Tell me about your passion for Japan, your 31/47 travel map, and Mark no Nihon Tabi!',
+    prompt: 'Tell me about your passion for Japan!',
   },
 ];
 
-const quickLinks = [
-  { href: '/portfolio/work', label: 'Work', icon: '💼' },
-  { href: '/portfolio/projects', label: 'Projects', icon: '🚀' },
-  { href: '/portfolio/skill', label: 'Skills', icon: '⚡' },
-  { href: '/portfolio/passions', label: 'Passions', icon: '🗾' },
-  { href: '/portfolio/contact', label: 'Contact', icon: '📬' },
+const socialLinks = [
+  {
+    href: 'https://github.com/markPoramest',
+    label: 'GitHub',
+    external: true,
+    icon: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>`,
+  },
+  {
+    href: 'https://www.linkedin.com/in/poramest-vichitnopawan-8745851a1',
+    label: 'LinkedIn',
+    external: true,
+    icon: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>`,
+  },
+  {
+    href: 'https://medium.com/@TridentMark',
+    label: 'Medium',
+    external: true,
+    icon: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.444 24h9.111c.411 0 .744-.333.744-.744v-1.856c0-.411-.333-.744-.744-.744h-9.111c-.411 0-.744.333-.744.744v1.856c0 .411.333.744.744.744zm6.296-5.185h5.926c.411 0 .744-.333.744-.744v-1.856c0-.411-.333-.744-.744-.744h-5.926c-.411 0-.744.333-.744.744v1.856c0 .411.333.744.744.744zm-13.74-14.074v15.259c0 .411.333.744.744.744h3.704c.411 0 .744-.333.744-.744v-15.259c0-.411-.333-.744-.744-.744h-3.704c-.411 0-.744.333-.744.744zm15.556 5.926h5.926c.411 0 .744-.333.744-.744v-1.856c0-.411-.333-.744-.744-.744h-5.926c-.411 0-.744.333-.744.744v1.856c0 .411.333.744.744.744z"/></svg>`,
+  },
+  {
+    href: 'mailto:2411kjn@gmail.com',
+    label: 'Email',
+    external: false,
+    icon: `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`,
+  },
 ];
 ---
 
@@ -38,11 +57,18 @@ const quickLinks = [
   <div
     id="home-ai-studio"
     data-proxy-url={AI_PROXY_URL}
+    data-ai-state="idle"
     class="relative w-full min-h-[100dvh] lg:h-[100dvh] lg:overflow-hidden bg-[#FFF9F2] dark:bg-tokyo-bg text-[#1F1F1F] dark:text-tokyo-text flex flex-col justify-center pt-20 pb-6"
   >
+    <!-- Animated Architectural Dot-Grid Background -->
+    <div class="ai-dot-grid absolute inset-0 pointer-events-none"></div>
+
+    <!-- Interactive Cursor Spotlight Layer -->
+    <div class="ai-cursor-spotlight absolute inset-0 pointer-events-none"></div>
+
     <!-- Subtle Warm Ambient Background -->
     <div
-      class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_20%_28%,rgba(235,94,40,0.07),transparent_50%),radial-gradient(circle_at_82%_75%,rgba(232,223,213,0.4),transparent_50%)] dark:bg-[radial-gradient(circle_at_20%_28%,rgba(235,94,40,0.12),transparent_50%),radial-gradient(circle_at_82%_75%,rgba(64,61,57,0.22),transparent_50%)]"
+      class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_20%_28%,rgba(235,94,40,0.07),transparent_50%),radial-gradient(circle_at_82%_75%,rgba(232,223,213,0.35),transparent_50%)] dark:bg-[radial-gradient(circle_at_20%_28%,rgba(235,94,40,0.12),transparent_50%),radial-gradient(circle_at_82%_75%,rgba(64,61,57,0.22),transparent_50%)]"
     ></div>
 
     <div class="container mx-auto max-w-6xl px-4 sm:px-6 relative z-10">
@@ -50,12 +76,12 @@ const quickLinks = [
         <!-- LEFT COLUMN (~40%): Identity & Real Profile Showcase -->
         <section class="lg:col-span-5 flex flex-col items-center text-center">
           <!-- Headline -->
-          <h1 class="text-3xl sm:text-4xl xl:text-[42px] font-bold tracking-tight leading-tight text-[#1F1F1F] dark:text-tokyo-text">
+          <h1 class="hero-enter text-3xl sm:text-4xl xl:text-[42px] font-bold tracking-tight leading-tight text-[#1F1F1F] dark:text-tokyo-text" style="animation-delay: 40ms;">
             こんにちは、I'm <span class="text-[#EB5E28]">Mark</span>
           </h1>
 
           <!-- Role & Location -->
-          <p class="mt-2 mb-5 text-base font-medium text-[#4A4440] dark:text-tokyo-text/90">
+          <p class="hero-enter mt-2 mb-5 text-base font-medium text-[#4A4440] dark:text-tokyo-text/90" style="animation-delay: 110ms;">
             Senior Software Engineer based in Bangkok.
           </p>
 
@@ -63,7 +89,8 @@ const quickLinks = [
           <div
             id="hero-mascot-stage"
             data-state="idle"
-            class="hidden lg:flex flex-col items-center justify-center mt-2 mb-6 w-full select-none"
+            class="hero-enter hidden lg:flex flex-col items-center justify-center mt-2 mb-6 w-full select-none"
+            style="animation-delay: 180ms;"
           >
             <!-- Real Profile Photo Frame -->
             <div
@@ -73,12 +100,17 @@ const quickLinks = [
             >
               <!-- Warm Ambient Glow -->
               <div
-                class="absolute -inset-3 rounded-full bg-gradient-to-tr from-[#EB5E28]/20 via-amber-400/12 to-[#E8DFD5]/40 dark:from-[#EB5E28]/30 dark:via-orange-500/15 dark:to-tokyo-secondary/20 blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                class="portrait-ambient-glow absolute -inset-4 rounded-full bg-gradient-to-tr from-[#EB5E28]/25 via-amber-400/15 to-[#E8DFD5]/40 dark:from-[#EB5E28]/35 dark:via-orange-500/20 dark:to-tokyo-secondary/20 blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
               ></div>
 
-              <!-- Thinking Ring (visible while AI is thinking) -->
+              <!-- Expanding Neural Radar Pulse Ring -->
               <div
-                class="hero-mascot-ring absolute -inset-2 rounded-full border-2 border-dashed border-[#EB5E28]/70 opacity-0 pointer-events-none transition-opacity duration-300"
+                class="portrait-pulse-ring absolute -inset-1 rounded-full border border-[#EB5E28]/35 pointer-events-none"
+              ></div>
+
+              <!-- Slow Orbiting Tech Dashed Ring (speeds up while AI thinks) -->
+              <div
+                class="portrait-orbit-ring absolute -inset-3 rounded-full border border-dashed border-[#EB5E28]/35 dark:border-[#EB5E28]/45 pointer-events-none transition-all duration-300"
               ></div>
 
               <!-- Crisp Circular Portrait -->
@@ -93,43 +125,53 @@ const quickLinks = [
             </div>
           </div>
 
-          <!-- Quick Navigation Pills (Desktop: directly below mascot, single row) -->
-          <div class="hidden lg:flex flex-nowrap items-center justify-center gap-1.5">
-            {quickLinks.map((link) => (
+          <!-- Social Link Pills (Desktop: directly below portrait, single row) -->
+          <div class="hero-enter hidden lg:flex flex-nowrap items-center justify-center gap-2" style="animation-delay: 260ms;">
+            {socialLinks.map((link) => (
               <a
                 href={link.href}
-                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 bg-white/90 dark:bg-tokyo-surface/85 text-[#1F1F1F]/80 dark:text-tokyo-secondary border border-[#E8DFD5] dark:border-tokyo-secondary/20 hover:border-[#EB5E28] hover:text-[#EB5E28] dark:hover:border-tokyo-accent dark:hover:text-tokyo-accent hover:shadow-xs transition-all"
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 bg-white/90 dark:bg-tokyo-surface/85 text-[#4A4440] dark:text-tokyo-secondary border border-[#E8DFD5] dark:border-tokyo-secondary/20 hover:border-[#EB5E28] hover:text-[#EB5E28] dark:hover:border-tokyo-accent dark:hover:text-tokyo-accent hover:-translate-y-0.5 hover:shadow-sm transition-all"
               >
-                <span>{link.icon}</span>
+                <Fragment set:html={link.icon} />
                 <span>{link.label}</span>
               </a>
             ))}
           </div>
         </section>
 
-        <!-- RIGHT COLUMN (~60%): Elevated Interactive AI Agent Panel -->
-        <section class="lg:col-span-7 flex flex-col">
-          <div class="flex flex-col h-[560px] sm:h-[600px] lg:h-[min(78vh,680px)] rounded-2xl bg-white dark:bg-tokyo-card border border-[#E8DFD5] dark:border-tokyo-secondary/20 shadow-[0_12px_36px_rgba(31,31,31,0.06)] dark:shadow-[0_14px_38px_rgba(0,0,0,0.45)] overflow-hidden">
+        <!-- RIGHT COLUMN (~60%): Elevated Interactive AI Agent Panel with Subtle Outer Aura -->
+        <section class="hero-enter lg:col-span-7 flex flex-col" style="animation-delay: 140ms;">
+          <div class="relative">
+            <!-- Soft Subtle Full-Perimeter Warm Aura Behind Card (Idle) -->
+            <div class="ai-panel-aura absolute -inset-3 rounded-[28px] pointer-events-none"></div>
+            <!-- Orbiting Orange Outer Aura Glow (Visible Only While AI Is Thinking) -->
+            <div class="ai-thinking-glow absolute -inset-[8px] rounded-[24px] overflow-hidden pointer-events-none"></div>
+            <!-- Crisp Razor-Thin Running Orange Light Beam Around Card Edge (Thinking Only) -->
+            <div class="ai-thinking-ring absolute -inset-[2px] rounded-[18px] overflow-hidden pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col h-[560px] sm:h-[600px] lg:h-[min(78vh,680px)] rounded-2xl bg-white dark:bg-tokyo-card border border-[#E8DFD5] dark:border-tokyo-secondary/20 shadow-[0_12px_36px_rgba(31,31,31,0.06)] dark:shadow-[0_14px_38px_rgba(0,0,0,0.45)] overflow-hidden">
             <!-- Panel Header -->
             <div class="relative z-10 flex items-center justify-between px-5 py-3.5 border-b border-[#E8DFD5] dark:border-tokyo-secondary/20 bg-[#FFF9F2]/95 dark:bg-tokyo-surface/95 backdrop-blur-sm shrink-0">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="relative w-9 h-9 rounded-full bg-[#FFF3EC] dark:bg-tokyo-accent/20 border border-[#EB5E28]/25 flex items-center justify-center shrink-0 overflow-hidden">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="relative w-12 h-12 rounded-full bg-[#FFF3EC] dark:bg-tokyo-accent/20 border border-[#EB5E28]/30 ring-2 ring-[#EB5E28]/15 shadow-xs flex items-center justify-center shrink-0 overflow-hidden">
                   <img
-                    src="/portfolio/image/mascot-ai.png"
+                    src="/portfolio/image/mascot-avatar.png"
                     alt="Mark (AI)"
-                    class="w-full h-full object-cover object-top p-0.5"
+                    class="w-full h-full object-contain"
                   />
                 </div>
                 <div class="min-w-0">
-                  <h2 class="text-sm font-bold text-[#1F1F1F] dark:text-tokyo-text leading-tight flex items-center gap-2">
+                  <h2 class="text-[15px] font-bold text-[#1A1816] dark:text-tokyo-text leading-tight flex items-center gap-2">
                     <span class="truncate">Mark Poramest (AI)</span>
                     <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 shrink-0">
                       <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                       Online
                     </span>
                   </h2>
-                  <p class="text-[11px] text-[#736D65] dark:text-tokyo-secondary truncate">
-                    Chat with me!
+                  <p class="text-xs text-[#5C544E] dark:text-tokyo-secondary truncate mt-0.5">
+                    Ask me anything — EN, ไทย, or 日本語
                   </p>
                 </div>
               </div>
@@ -151,44 +193,53 @@ const quickLinks = [
               id="home-ai-messages"
               class="ai-chat-scroll flex-1 overflow-y-auto px-5 py-5 space-y-4 scroll-smooth bg-[#FFFDFB]/60 dark:bg-transparent"
             >
-              <!-- Empty State (Vertically Centered) -->
+              <!-- Empty State: Concise Human Welcome + 2x2 Topic Explorer Cards -->
               <div
                 id="home-ai-welcome"
-                class="min-h-full flex flex-col justify-center items-center max-w-xl mx-auto py-3"
+                class="min-h-full flex flex-col justify-center gap-6 max-w-xl mx-auto py-2"
               >
-                <div class="text-center space-y-1.5 mb-6">
-                  <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#EB5E28]">
-                    Interactive AI Portfolio
-                  </p>
-                  <h3 class="text-xl sm:text-2xl font-bold text-[#1F1F1F] dark:text-tokyo-text">
-                    What would you like to explore?
-                  </h3>
+                <!-- Short Human Welcome Message -->
+                <div class="w-full flex flex-col space-y-1.5">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-full bg-[#FFF3EC] dark:bg-tokyo-accent/20 border border-[#EB5E28]/25 flex items-center justify-center overflow-hidden shrink-0">
+                      <img src="/portfolio/image/mascot-avatar.png" alt="AI" class="w-full h-full object-contain" />
+                    </span>
+                    <span class="text-xs font-bold text-[#5C544E] dark:text-tokyo-secondary">Mark (AI)</span>
+                  </div>
+                  <div class="rounded-2xl rounded-tl-sm px-4 py-3 text-[14px] leading-[1.6] bg-white dark:bg-tokyo-surface text-[#1A1816] dark:text-[#F5F2EE] border border-[#E2D8CE] dark:border-tokyo-secondary/25 shadow-2xs">
+                    Hi! I'm <strong class="font-bold text-[#141210] dark:text-white">Mark</strong> — Senior Software Engineer &amp; Japan travel enthusiast. Pick a topic below or ask me anything!
+                  </div>
                 </div>
 
-                <!-- 2x2 Starter Cards Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
-                  {starterCards.map((card) => (
-                    <button
-                      type="button"
-                      data-prompt={card.prompt}
-                      class="home-starter-card group flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl bg-white dark:bg-tokyo-bg/75 border border-[#E8DFD5] dark:border-tokyo-secondary/20 hover:border-[#EB5E28] dark:hover:border-tokyo-accent hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
-                    >
-                      <span class="flex items-center gap-2.5 min-w-0">
-                        <span class="text-lg shrink-0">{card.icon}</span>
-                        <span class="text-sm font-bold text-[#1F1F1F] dark:text-tokyo-text group-hover:text-[#EB5E28] dark:group-hover:text-tokyo-accent transition-colors truncate">
-                          {card.title}
-                        </span>
-                      </span>
-                      <svg
-                        class="w-4 h-4 text-[#8E867C] group-hover:text-[#EB5E28] group-hover:translate-x-0.5 transition-all shrink-0"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
+                <!-- 2x2 Topic Explorer Cards -->
+                <div class="space-y-2.5">
+                  <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#736D65] dark:text-tokyo-secondary">
+                    What would you like to explore?
+                  </p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full">
+                    {starterCards.map((card) => (
+                      <button
+                        type="button"
+                        data-prompt={card.prompt}
+                        class="home-starter-card group flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl bg-white dark:bg-tokyo-bg/75 border border-[#E2D8CE] dark:border-tokyo-secondary/20 hover:border-[#EB5E28] dark:hover:border-tokyo-accent hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
                       >
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </button>
-                  ))}
+                        <span class="flex items-center gap-2.5 min-w-0">
+                          <span class="text-base shrink-0">{card.icon}</span>
+                          <span class="text-sm font-bold text-[#1A1816] dark:text-tokyo-text group-hover:text-[#EB5E28] dark:group-hover:text-tokyo-accent transition-colors truncate">
+                            {card.title}
+                          </span>
+                        </span>
+                        <svg
+                          class="w-4 h-4 text-[#8E867C] group-hover:text-[#EB5E28] group-hover:translate-x-0.5 transition-all shrink-0"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -246,16 +297,19 @@ const quickLinks = [
                 </button>
               </div>
             </form>
+            </div>
           </div>
 
-          <!-- Quick Navigation Pills (Mobile/Tablet: neatly below chat card) -->
+          <!-- Social Link Pills (Mobile/Tablet: neatly below chat card) -->
           <div class="flex lg:hidden flex-wrap items-center justify-center gap-2 mt-4">
-            {quickLinks.map((link) => (
+            {socialLinks.map((link) => (
               <a
                 href={link.href}
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/90 dark:bg-tokyo-surface/85 text-[#1F1F1F]/80 dark:text-tokyo-secondary border border-[#E8DFD5] dark:border-tokyo-secondary/20 hover:border-[#EB5E28] hover:text-[#EB5E28] transition-all"
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/90 dark:bg-tokyo-surface/85 text-[#4A4440] dark:text-tokyo-secondary border border-[#E8DFD5] dark:border-tokyo-secondary/20 hover:border-[#EB5E28] hover:text-[#EB5E28] transition-all"
               >
-                <span>{link.icon}</span>
+                <Fragment set:html={link.icon} />
                 <span>{link.label}</span>
               </a>
             ))}
@@ -267,86 +321,239 @@ const quickLinks = [
 </Layout>
 
 <style is:global>
-  .hero-mascot-tilt {
-    perspective: 900px;
-    transform-style: preserve-3d;
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Staggered Blur-to-Crisp Entrance */
+  .hero-enter {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(4px);
+    animation: heroEnterReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  .hero-mascot-float {
-    transform: translateZ(22px);
-    animation: heroMascotFloat 3.8s ease-in-out infinite;
-  }
-
-  .hero-mascot-shadow {
-    animation: heroMascotShadow 3.8s ease-in-out infinite;
-  }
-
-  #hero-mascot-stage[data-state="thinking"] .hero-mascot-float {
-    animation: heroMascotThink 0.9s ease-in-out infinite;
-  }
-
-  #hero-mascot-stage[data-state="thinking"] .hero-mascot-ring {
-    opacity: 1;
-    animation: heroMascotSpin 6s linear infinite;
-  }
-
-  #hero-mascot-stage[data-state="talking"] .hero-mascot-float {
-    animation: heroMascotBounce 0.55s ease-out 2;
-  }
-
-  @keyframes heroMascotFloat {
-    0%, 100% {
-      transform: translateZ(22px) translateY(0px);
-    }
-    50% {
-      transform: translateZ(22px) translateY(-7px);
+  @keyframes heroEnterReveal {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
     }
   }
 
-  @keyframes heroMascotShadow {
-    0%, 100% {
-      transform: translateX(-50%) scaleX(1);
-      opacity: 0.7;
-    }
-    50% {
-      transform: translateX(-50%) scaleX(0.84);
-      opacity: 0.4;
-    }
+  /* Subtle Architectural Dot-Grid */
+  .ai-dot-grid {
+    background-image: radial-gradient(rgba(142, 134, 124, 0.32) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, #000 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, #000 40%, transparent 100%);
+    animation: aiDotDrift 28s linear infinite;
   }
 
-  @keyframes heroMascotThink {
-    0%, 100% {
-      transform: translateZ(22px) translateY(-3px) rotate(-2deg);
-    }
-    50% {
-      transform: translateZ(22px) translateY(-9px) rotate(2deg);
-    }
+  html.dark .ai-dot-grid {
+    background-image: radial-gradient(rgba(204, 197, 185, 0.16) 1px, transparent 1px);
   }
 
-  @keyframes heroMascotBounce {
-    0%, 100% {
-      transform: translateZ(22px) translateY(0px) scale(1);
-    }
-    40% {
-      transform: translateZ(22px) translateY(-9px) scale(1.03);
-    }
-  }
-
-  @keyframes heroMascotSpin {
+  @keyframes aiDotDrift {
     from {
-      transform: translate(-50%, -50%) rotate(0deg);
+      background-position: 0 0;
     }
     to {
-      transform: translate(-50%, -50%) rotate(360deg);
+      background-position: 48px 48px;
     }
+  }
+
+  /* Interactive Warm Cursor Spotlight */
+  .ai-cursor-spotlight {
+    background: radial-gradient(
+      420px circle at var(--spot-x, 50%) var(--spot-y, 45%),
+      rgba(235, 94, 40, 0.09),
+      transparent 65%
+    );
+    transition: opacity 0.3s ease;
+  }
+
+  html.dark .ai-cursor-spotlight {
+    background: radial-gradient(
+      440px circle at var(--spot-x, 50%) var(--spot-y, 45%),
+      rgba(235, 94, 40, 0.14),
+      transparent 65%
+    );
+  }
+
+  /* Soft, Subtle Warm Outer Aura Behind the Crisp 1px-Border AI Card */
+  .ai-panel-aura {
+    background: radial-gradient(
+      ellipse 85% 85% at 50% 50%,
+      rgba(235, 94, 40, 0.14) 0%,
+      rgba(247, 178, 103, 0.12) 45%,
+      transparent 75%
+    );
+    filter: blur(26px);
+    opacity: 0.65;
+    animation: aiAuraBreathe 5.5s ease-in-out infinite;
+    transition: opacity 0.4s ease;
+  }
+
+  html.dark .ai-panel-aura {
+    background: radial-gradient(
+      ellipse 85% 85% at 50% 50%,
+      rgba(235, 94, 40, 0.22) 0%,
+      rgba(242, 121, 75, 0.14) 45%,
+      transparent 75%
+    );
+    opacity: 0.75;
+  }
+
+  #home-ai-studio[data-ai-state="thinking"] .ai-panel-aura {
+    opacity: 0.9;
+    animation-duration: 2.2s;
+  }
+
+  /* Razor-Thin Orange Aura: Rests on Frame While Waiting, Orbits Smoothly While Thinking */
+  .ai-thinking-ring {
+    opacity: 0.5;
+    transition: opacity 0.45s ease;
+  }
+
+  .ai-thinking-glow {
+    opacity: 0.28;
+    filter: blur(14px);
+    transition: opacity 0.45s ease;
+  }
+
+  .ai-thinking-ring::before,
+  .ai-thinking-glow::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 150%;
+    aspect-ratio: 1 / 1;
+    background: conic-gradient(
+      from -45deg,
+      transparent 0deg,
+      rgba(247, 178, 103, 0.35) 22deg,
+      #eb5e28 45deg,
+      #ff9f68 52deg,
+      rgba(247, 178, 103, 0.35) 68deg,
+      transparent 90deg,
+      transparent 360deg
+    );
+    transform: translate(-50%, -50%) rotate(45deg);
+    animation: aiThinkingOrbit 2.8s linear infinite;
+    animation-play-state: paused;
+  }
+
+  #home-ai-studio[data-ai-state="thinking"] .ai-thinking-ring {
+    opacity: 0.95;
+  }
+
+  #home-ai-studio[data-ai-state="thinking"] .ai-thinking-glow {
+    opacity: 0.68;
+  }
+
+  #home-ai-studio[data-ai-state="thinking"] .ai-thinking-ring::before,
+  #home-ai-studio[data-ai-state="thinking"] .ai-thinking-glow::before {
+    animation-play-state: running;
+  }
+
+  @keyframes aiThinkingOrbit {
+    from {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(405deg);
+    }
+  }
+
+  @keyframes aiAuraBreathe {
+    0%, 100% {
+      transform: scale(0.98);
+      opacity: 0.55;
+    }
+    50% {
+      transform: scale(1.03);
+      opacity: 0.85;
+    }
+  }
+
+  /* Reactive Portrait Neural Pulse & Orbit Ring */
+  .portrait-orbit-ring {
+    animation: portraitOrbitSpin 26s linear infinite;
+  }
+
+  .portrait-pulse-ring {
+    animation: portraitRadarPulse 3.6s ease-out infinite;
+  }
+
+  #hero-mascot-stage[data-state="thinking"] .portrait-orbit-ring {
+    border-color: rgba(235, 94, 40, 0.85);
+    border-width: 2px;
+    animation-duration: 4s;
+  }
+
+  #hero-mascot-stage[data-state="thinking"] .portrait-pulse-ring {
+    border-color: rgba(235, 94, 40, 0.75);
+    animation-duration: 1.3s;
+  }
+
+  #hero-mascot-stage[data-state="talking"] .portrait-ambient-glow {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+
+  @keyframes portraitOrbitSpin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes portraitRadarPulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    100% {
+      transform: scale(1.16);
+      opacity: 0;
+    }
+  }
+
+  /* Streaming Cursor Caret & Generative Card Reveal */
+  @keyframes aiCaretBlink {
+    0%, 49% {
+      opacity: 1;
+    }
+    50%, 100% {
+      opacity: 0.15;
+    }
+  }
+
+  .ai-stream-caret {
+    animation: aiCaretBlink 0.75s infinite;
+  }
+
+  @keyframes aiActionFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .ai-actions-reveal {
+    animation: aiActionFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-mascot-float,
-    .hero-mascot-shadow,
-    .hero-mascot-ring {
+    .hero-enter {
       animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
     }
   }
 </style>
@@ -361,6 +568,7 @@ const quickLinks = [
     renderNavActionsHtml,
     navigateToPortfolioPath,
     sendToPortfolioAI,
+    streamMarkdownReply,
     type StoredChatMessage,
     type NavAction,
   } from '../utils/aiChatStore';
@@ -369,6 +577,15 @@ const quickLinks = [
     const studio = document.getElementById('home-ai-studio');
     if (!studio || studio.dataset.initialized === 'true') return;
     studio.dataset.initialized = 'true';
+
+    // Interactive warm cursor spotlight over the dot-grid
+    studio.addEventListener('pointermove', (e) => {
+      const rect = studio.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      studio.style.setProperty('--spot-x', `${x.toFixed(1)}%`);
+      studio.style.setProperty('--spot-y', `${y.toFixed(1)}%`);
+    });
 
     const proxyUrl = (studio.dataset.proxyUrl || '').trim();
     const messagesEl = document.getElementById('home-ai-messages');
@@ -401,6 +618,7 @@ const quickLinks = [
       state: 'idle' | 'thinking' | 'talking' | 'navigating',
       _customBubble?: string
     ) => {
+      studio.dataset.aiState = state;
       if (!mascotStage) return;
       mascotStage.dataset.state = state;
       if (talkResetTimer) {
@@ -409,6 +627,7 @@ const quickLinks = [
       }
       if (state === 'talking') {
         talkResetTimer = setTimeout(() => {
+          studio.dataset.aiState = 'idle';
           mascotStage.dataset.state = 'idle';
         }, 2500);
       }
@@ -427,32 +646,86 @@ const quickLinks = [
       navBanner?.classList.add('hidden');
     };
 
-    const renderBubble = (msg: StoredChatMessage) => {
+    let stopActiveStream: (() => void) | null = null;
+
+    const renderBubble = (msg: StoredChatMessage, animateStream = false) => {
       const wrapper = document.createElement('div');
       wrapper.dataset.chatBubble = 'true';
 
       if (msg.role === 'user') {
         wrapper.className = 'flex justify-end';
-        wrapper.innerHTML = `<div class="max-w-[86%] rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm leading-relaxed bg-[#FFF3EC] dark:bg-tokyo-accent/25 text-[#1F1F1F] dark:text-tokyo-text border border-[#EB5E28]/25 shadow-2xs">${escapeHtml(msg.content)}</div>`;
+        wrapper.innerHTML = `<div class="max-w-[86%] rounded-2xl rounded-tr-sm px-4 py-2.5 text-[14px] font-medium leading-relaxed bg-[#FFF3EC] dark:bg-tokyo-accent/25 text-[#1A1816] dark:text-[#F5F2EE] border border-[#EB5E28]/30 shadow-2xs">${escapeHtml(msg.content)}</div>`;
+        messagesEl.appendChild(wrapper);
+        scrollToBottom();
       } else {
-        wrapper.className = 'w-full max-w-[94%] flex flex-col space-y-3';
-        const actionsHtml = renderNavActionsHtml(msg.actions || []);
+        wrapper.className = 'w-full max-w-[95%] flex flex-col space-y-3';
+        const actionsHtml = renderNavActionsHtml(msg.actions || [], msg.content);
         wrapper.innerHTML = `
           <div class="space-y-1.5">
             <div class="flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-[#FFF3EC] dark:bg-tokyo-accent/20 border border-[#EB5E28]/25 flex items-center justify-center overflow-hidden shrink-0">
-                <img src="/portfolio/image/mascot-ai.png" alt="AI" class="w-full h-full object-cover object-top p-0.5" />
+              <span class="w-7 h-7 rounded-full bg-[#FFF3EC] dark:bg-tokyo-accent/20 border border-[#EB5E28]/25 flex items-center justify-center overflow-hidden shrink-0">
+                <img src="/portfolio/image/mascot-avatar.png" alt="AI" class="w-full h-full object-contain" />
               </span>
-              <span class="text-[11px] font-bold text-[#736D65] dark:text-tokyo-secondary">Mark (AI)</span>
+              <span class="text-xs font-bold text-[#5C544E] dark:text-tokyo-secondary">Mark (AI)</span>
             </div>
-            <div class="rounded-2xl rounded-tl-sm px-4 py-3 text-sm leading-relaxed bg-white dark:bg-tokyo-surface text-[#1F1F1F] dark:text-tokyo-text border border-[#E8DFD5] dark:border-tokyo-secondary/20 shadow-2xs">${formatSafeMarkdown(msg.content)}</div>
+            <div class="ai-reply-text rounded-2xl rounded-tl-sm px-4 py-3 text-[14px] leading-[1.65] font-normal bg-white dark:bg-tokyo-surface text-[#1A1816] dark:text-[#F5F2EE] border border-[#E2D8CE] dark:border-tokyo-secondary/25 shadow-2xs"></div>
           </div>
-          ${actionsHtml}
+          <div class="ai-reply-actions space-y-3"></div>
         `;
-      }
+        messagesEl.appendChild(wrapper);
 
-      messagesEl.appendChild(wrapper);
-      scrollToBottom();
+        const textBox = wrapper.querySelector('.ai-reply-text') as HTMLElement | null;
+        const actionsBox = wrapper.querySelector('.ai-reply-actions') as HTMLElement | null;
+
+        if (!animateStream || !textBox) {
+          if (textBox) textBox.innerHTML = formatSafeMarkdown(msg.content);
+          if (actionsBox && actionsHtml) actionsBox.innerHTML = actionsHtml;
+          else actionsBox?.remove();
+          scrollToBottom();
+        } else {
+          // Scroll once so the start of the new AI reply is cleanly visible,
+          // then let the user read from line 1 without forcing scroll to the bottom!
+          wrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          let userScrolledManually = false;
+          const onUserWheel = () => {
+            userScrolledManually = true;
+          };
+          messagesEl.addEventListener('wheel', onUserWheel, { passive: true, once: true });
+          messagesEl.addEventListener('touchstart', onUserWheel, { passive: true, once: true });
+
+          const smartScroll = () => {
+            if (userScrolledManually) return;
+            // Only keep following if the top of this reply hasn't scrolled above the visible viewport
+            const topRelative = wrapper.offsetTop - messagesEl.scrollTop;
+            if (topRelative > 20) {
+              const targetScroll = Math.min(
+                messagesEl.scrollHeight - messagesEl.clientHeight,
+                wrapper.offsetTop - 16
+              );
+              if (targetScroll > messagesEl.scrollTop) {
+                messagesEl.scrollTop = targetScroll;
+              }
+            }
+          };
+
+          if (stopActiveStream) stopActiveStream();
+          stopActiveStream = streamMarkdownReply(
+            textBox,
+            msg.content,
+            smartScroll,
+            () => {
+              stopActiveStream = null;
+              if (actionsBox && actionsHtml) {
+                actionsBox.innerHTML = actionsHtml;
+                actionsBox.classList.add('ai-actions-reveal');
+                smartScroll();
+              } else {
+                actionsBox?.remove();
+              }
+            }
+          );
+        }
+      }
     };
 
     const showTyping = (): HTMLElement => {
@@ -460,8 +733,8 @@ const quickLinks = [
       el.className = 'flex flex-col items-start space-y-1.5';
       el.innerHTML = `
         <div class="flex items-center gap-2">
-          <span class="w-6 h-6 rounded-full bg-[#FFF3EC] dark:bg-tokyo-accent/20 border border-[#EB5E28]/25 flex items-center justify-center overflow-hidden shrink-0">
-            <img src="/portfolio/image/mascot-ai.png" alt="AI" class="w-full h-full object-cover object-top p-0.5" />
+          <span class="w-7 h-7 rounded-full bg-[#FFF3EC] dark:bg-tokyo-accent/20 border border-[#EB5E28]/25 flex items-center justify-center overflow-hidden shrink-0">
+            <img src="/portfolio/image/mascot-avatar.png" alt="AI" class="w-full h-full object-contain" />
           </span>
           <span class="text-[11px] font-bold text-[#736D65] dark:text-tokyo-secondary">Mark (AI)</span>
         </div>
@@ -479,7 +752,7 @@ const quickLinks = [
     // Hydrate existing session history if returning from a subpage
     if (history.length > 0) {
       welcomeEl?.classList.add('hidden');
-      history.forEach(renderBubble);
+      history.forEach((m) => renderBubble(m, false));
     }
 
     const sendMessage = async (text: string) => {
@@ -537,7 +810,7 @@ const quickLinks = [
         };
         history.push(aiMsg);
         saveChatHistory(history);
-        renderBubble(aiMsg);
+        renderBubble(aiMsg, true);
         setMascotState('talking');
       } catch {
         typingEl.remove();
@@ -567,6 +840,10 @@ const quickLinks = [
     });
 
     clearBtn?.addEventListener('click', () => {
+      if (stopActiveStream) {
+        stopActiveStream();
+        stopActiveStream = null;
+      }
       cancelAutoNav();
       history = [];
       clearChatHistory();

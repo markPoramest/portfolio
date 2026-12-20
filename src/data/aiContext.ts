@@ -7,19 +7,19 @@ export const AI_PROXY_URL: string =
 export const SUGGESTED_PROMPTS: { label: string; prompt: string }[] = [
   {
     label: 'Profile & Career',
-    prompt: 'Tell me about your profile, education, languages, and career experience.',
+    prompt: 'Tell me about yourself and your career journey.',
   },
   {
     label: 'Tech Stack & AI',
-    prompt: 'What is your tech stack, AI/MCP skills, and language certifications?',
+    prompt: 'What tech stack and AI skills do you work with?',
   },
   {
     label: 'My Projects',
-    prompt: 'Show me your featured projects and what they do.',
+    prompt: 'What projects have you built?',
   },
   {
     label: 'Passion for Japan',
-    prompt: 'Tell me about your passion for Japan, your 31/47 travel map, and Mark no Nihon Tabi!',
+    prompt: 'Tell me about your passion for Japan!',
   },
 ];
 
@@ -36,7 +36,7 @@ export const MASCOT_BUBBLE_PRESETS: string[] = [
 // Fallback intro used in the chat widget
 export const PORTFOLIO_QUICK_FACTS = {
   intro:
-    "Hi! I'm Mark (AI) — ask me anything about my engineering experience, tech stack, projects, or my Japan travels!",
+    "Hi! I'm Mark — Senior Software Engineer & Japan travel enthusiast. Pick a topic below or ask me anything!",
   notConfigured:
     'The Gemini AI proxy is not connected yet. To activate live AI responses, deploy the Cloudflare Worker in `ai-proxy/` and set `PUBLIC_AI_PROXY_URL` in your `.env` file.',
 };

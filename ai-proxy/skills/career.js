@@ -9,7 +9,7 @@ Work Experience:
    - Develops and scales the core POS application to support the Thailand market.
    - Tech stack: Flutter & Vue (frontend), Node.js & Golang (backend), MongoDB, CouchDB.
    - Uses GitHub Copilot and Claude to accelerate development.
-   - Builds AI agents, skills, and MCP tools to help the Thailand team speed up onboarding.
+   - Builds AI agents, skills, and MCP tools to help the internal Thailand team work faster and speed up onboarding new merchants onto the POS system.
    - Integrates the POS system with third-party food delivery platforms in Thailand.
    - Collaborates closely with the Malaysian engineering team in English.
 
