@@ -58,7 +58,7 @@ const socialLinks = [
     id="home-ai-studio"
     data-proxy-url={AI_PROXY_URL}
     data-ai-state="idle"
-    class="relative w-full min-h-[100dvh] lg:h-[100dvh] lg:overflow-hidden bg-[#FFF9F2] dark:bg-tokyo-bg text-[#1F1F1F] dark:text-tokyo-text flex flex-col justify-center pt-20 pb-6"
+    class="relative w-full h-[100dvh] overflow-hidden bg-[#FFF9F2] dark:bg-tokyo-bg text-[#1F1F1F] dark:text-tokyo-text flex flex-col lg:justify-center pt-20 sm:pt-24 lg:pt-20 pb-3 lg:pb-6"
   >
     <!-- Interactive Cursor Spotlight Layer -->
     <div class="ai-cursor-spotlight absolute inset-0 pointer-events-none"></div>
@@ -68,17 +68,17 @@ const socialLinks = [
       class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_20%_28%,rgba(235,94,40,0.07),transparent_50%),radial-gradient(circle_at_82%_75%,rgba(232,223,213,0.35),transparent_50%)] dark:bg-[radial-gradient(circle_at_20%_28%,rgba(235,94,40,0.12),transparent_50%),radial-gradient(circle_at_82%_75%,rgba(64,61,57,0.22),transparent_50%)]"
     ></div>
 
-    <div class="container mx-auto max-w-6xl px-4 sm:px-6 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+    <div class="container mx-auto max-w-6xl px-3.5 sm:px-6 relative z-10 flex-1 min-h-0 flex flex-col lg:flex-none">
+      <div class="flex flex-col flex-1 min-h-0 gap-2.5 sm:gap-4 lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center lg:flex-none">
         <!-- LEFT COLUMN (~40%): Identity & Real Profile Showcase -->
-        <section class="lg:col-span-5 flex flex-col items-center text-center">
+        <section class="shrink-0 lg:col-span-5 flex flex-col items-center text-center">
           <!-- Headline -->
-          <h1 class="hero-enter text-3xl sm:text-4xl xl:text-[42px] font-bold tracking-tight leading-tight text-[#1F1F1F] dark:text-tokyo-text" style="animation-delay: 40ms;">
+          <h1 class="hero-enter text-2xl sm:text-4xl xl:text-[42px] font-bold tracking-tight leading-tight text-[#1F1F1F] dark:text-tokyo-text" style="animation-delay: 40ms;">
             こんにちは、I'm <span class="text-[#EB5E28]">Mark</span>
           </h1>
 
           <!-- Role & Location -->
-          <p class="hero-enter mt-2 mb-5 text-base font-medium text-[#4A4440] dark:text-tokyo-text/90" style="animation-delay: 110ms;">
+          <p class="hero-enter mt-1 mb-0 lg:mt-2 lg:mb-5 text-xs sm:text-base font-medium text-[#4A4440] dark:text-tokyo-text/90" style="animation-delay: 110ms;">
             Senior Software Engineer based in Bangkok.
           </p>
 
@@ -139,20 +139,20 @@ const socialLinks = [
         </section>
 
         <!-- RIGHT COLUMN (~60%): Elevated Interactive AI Agent Panel with Subtle Outer Aura -->
-        <section class="hero-enter lg:col-span-7 flex flex-col" style="animation-delay: 140ms;">
-          <div class="relative">
+        <section class="hero-enter flex-1 min-h-0 lg:flex-none lg:col-span-7 flex flex-col" style="animation-delay: 140ms;">
+          <div class="relative flex-1 min-h-0 flex flex-col lg:block">
             <!-- Soft Subtle Full-Perimeter Warm Aura Behind Card (Idle) -->
             <div class="ai-panel-aura absolute -inset-3 rounded-[28px] pointer-events-none"></div>
-            <!-- Orbiting Orange Outer Aura Glow (Visible Only While AI Is Thinking) -->
-            <div class="ai-thinking-glow absolute -inset-[8px] rounded-[24px] overflow-hidden pointer-events-none"></div>
-            <!-- Crisp Razor-Thin Running Orange Light Beam Around Card Edge (Thinking Only) -->
+            <!-- Orbiting Orange Outer Aura Glow (Glows Brightly in Top-Right Corner, Orbits While Thinking) -->
+            <div class="ai-thinking-glow absolute -inset-[18px] rounded-[34px] overflow-hidden pointer-events-none"></div>
+            <!-- Crisp Razor-Thin Orange Light Beam Around Card Edge -->
             <div class="ai-thinking-ring absolute -inset-[2px] rounded-[18px] overflow-hidden pointer-events-none"></div>
 
-            <div class="relative z-10 flex flex-col h-[560px] sm:h-[600px] lg:h-[min(78vh,680px)] rounded-2xl bg-white dark:bg-tokyo-card border border-[#E8DFD5] dark:border-tokyo-secondary/20 shadow-[0_12px_36px_rgba(31,31,31,0.06)] dark:shadow-[0_14px_38px_rgba(0,0,0,0.45)] overflow-hidden">
+            <div class="relative z-10 flex flex-col flex-1 min-h-0 lg:h-[min(78vh,680px)] rounded-2xl bg-white dark:bg-tokyo-card border border-[#E8DFD5] dark:border-tokyo-secondary/20 shadow-[0_12px_36px_rgba(31,31,31,0.06)] dark:shadow-[0_14px_38px_rgba(0,0,0,0.45)] overflow-hidden">
             <!-- Panel Header -->
-            <div class="relative z-10 flex items-center justify-between px-5 py-3.5 border-b border-[#E8DFD5] dark:border-tokyo-secondary/20 bg-[#FFF9F2]/95 dark:bg-tokyo-surface/95 backdrop-blur-sm shrink-0">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <div class="relative w-12 h-12 rounded-full bg-[#FFF3EC] dark:bg-tokyo-accent/20 border border-[#EB5E28]/30 ring-2 ring-[#EB5E28]/15 shadow-xs flex items-center justify-center shrink-0 overflow-hidden">
+            <div class="relative z-10 flex items-center justify-between px-3.5 sm:px-5 py-2.5 sm:py-3.5 border-b border-[#E8DFD5] dark:border-tokyo-secondary/20 bg-[#FFF9F2]/95 dark:bg-tokyo-surface/95 backdrop-blur-sm shrink-0">
+              <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+                <div class="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#FFF3EC] dark:bg-tokyo-accent/20 border border-[#EB5E28]/30 ring-2 ring-[#EB5E28]/15 shadow-xs flex items-center justify-center shrink-0 overflow-hidden">
                   <img
                     src="/portfolio/image/mascot-avatar.png"
                     alt="Mark (AI)"
@@ -188,12 +188,12 @@ const socialLinks = [
             <!-- Scrollable Chat Body -->
             <div
               id="home-ai-messages"
-              class="ai-chat-scroll flex-1 overflow-y-auto px-5 py-5 space-y-4 scroll-smooth bg-[#FFFDFB]/60 dark:bg-transparent"
+              class="ai-chat-scroll flex-1 min-h-0 overflow-y-auto px-3.5 sm:px-5 py-3 sm:py-5 space-y-3.5 sm:space-y-4 scroll-smooth bg-[#FFFDFB]/60 dark:bg-transparent"
             >
               <!-- Empty State: Concise Human Welcome + 2x2 Topic Explorer Cards -->
               <div
                 id="home-ai-welcome"
-                class="min-h-full flex flex-col justify-center gap-6 max-w-xl mx-auto py-2"
+                class="min-h-full flex flex-col justify-center gap-3.5 sm:gap-6 max-w-xl mx-auto py-1 sm:py-2"
               >
                 <!-- Short Human Welcome Message -->
                 <div class="w-full flex flex-col space-y-1.5">
@@ -203,22 +203,22 @@ const socialLinks = [
                     </span>
                     <span class="text-xs font-bold text-[#5C544E] dark:text-tokyo-secondary">Mark (AI)</span>
                   </div>
-                  <div class="rounded-2xl rounded-tl-sm px-4 py-3 text-[14px] leading-[1.6] bg-white dark:bg-tokyo-surface text-[#1A1816] dark:text-[#F5F2EE] border border-[#E2D8CE] dark:border-tokyo-secondary/25 shadow-2xs">
+                  <div class="rounded-2xl rounded-tl-sm px-3.5 sm:px-4 py-2.5 sm:py-3 text-[13px] sm:text-[14px] leading-[1.55] sm:leading-[1.6] bg-white dark:bg-tokyo-surface text-[#1A1816] dark:text-[#F5F2EE] border border-[#E2D8CE] dark:border-tokyo-secondary/25 shadow-2xs">
                     Hi! I'm <strong class="font-bold text-[#141210] dark:text-white">Mark</strong> — Senior Software Engineer &amp; Japan travel enthusiast. Pick a topic below or ask me anything!
                   </div>
                 </div>
 
                 <!-- 2x2 Topic Explorer Cards -->
-                <div class="space-y-2.5">
+                <div class="space-y-2 sm:space-y-2.5">
                   <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#736D65] dark:text-tokyo-secondary">
                     What would you like to explore?
                   </p>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 w-full">
                     {starterCards.map((card) => (
                       <button
                         type="button"
                         data-prompt={card.prompt}
-                        class="home-starter-card group flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl bg-white dark:bg-tokyo-bg/75 border border-[#E2D8CE] dark:border-tokyo-secondary/20 hover:border-[#EB5E28] dark:hover:border-tokyo-accent hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
+                        class="home-starter-card group flex items-center justify-between gap-3 px-3.5 py-2.5 sm:px-4 sm:py-3.5 rounded-xl bg-white dark:bg-tokyo-bg/75 border border-[#E2D8CE] dark:border-tokyo-secondary/20 hover:border-[#EB5E28] dark:hover:border-tokyo-accent hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
                       >
                         <span class="flex items-center gap-2.5 min-w-0">
                           <span class="text-base shrink-0">{card.icon}</span>
@@ -270,22 +270,22 @@ const socialLinks = [
             <!-- Sticky Bottom Input Bar -->
             <form
               id="home-ai-form"
-              class="p-3.5 sm:p-4 border-t border-[#E8DFD5]/80 dark:border-tokyo-secondary/15 bg-[#FFFDF9] dark:bg-tokyo-surface/70 shrink-0"
+              class="p-2.5 sm:p-4 border-t border-[#E8DFD5]/80 dark:border-tokyo-secondary/15 bg-[#FFFDF9] dark:bg-tokyo-surface/70 shrink-0"
             >
-              <div class="flex items-center gap-2 p-1.5 rounded-full bg-[#FFF9F2] dark:bg-tokyo-bg border border-[#E8DFD5] dark:border-tokyo-secondary/25 focus-within:border-[#EB5E28] focus-within:ring-4 focus-within:ring-[#EB5E28]/15 transition-all">
+              <div class="flex items-center gap-2 p-1 sm:p-1.5 rounded-full bg-[#FFF9F2] dark:bg-tokyo-bg border border-[#E8DFD5] dark:border-tokyo-secondary/25 focus-within:border-[#EB5E28] focus-within:ring-4 focus-within:ring-[#EB5E28]/15 transition-all">
                 <input
                   id="home-ai-input"
                   type="text"
                   maxlength="1000"
                   autocomplete="off"
                   placeholder="Ask anything or say 'Take me to work details'..."
-                  class="flex-1 pl-4 pr-2 py-2 bg-transparent text-sm text-[#1F1F1F] dark:text-tokyo-text placeholder:text-[#8E867C] dark:placeholder:text-tokyo-secondary/60 focus:outline-none"
+                  class="flex-1 min-w-0 pl-3.5 sm:pl-4 pr-2 py-1.5 sm:py-2 bg-transparent text-sm text-[#1F1F1F] dark:text-tokyo-text placeholder:text-[#8E867C] dark:placeholder:text-tokyo-secondary/60 focus:outline-none"
                 />
                 <button
                   id="home-ai-send"
                   type="submit"
                   aria-label="Send message"
-                  class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-[#EB5E28] text-white text-sm font-bold hover:bg-[#d9501c] focus:outline-none focus:ring-4 focus:ring-[#EB5E28]/30 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm shadow-[#EB5E28]/25 hover:shadow-md hover:shadow-[#EB5E28]/35 shrink-0 cursor-pointer"
+                  class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#EB5E28] text-white text-sm font-bold hover:bg-[#d9501c] focus:outline-none focus:ring-4 focus:ring-[#EB5E28]/30 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm shadow-[#EB5E28]/25 hover:shadow-md hover:shadow-[#EB5E28]/35 shrink-0 cursor-pointer"
                 >
                   <span>Ask</span>
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -298,13 +298,13 @@ const socialLinks = [
           </div>
 
           <!-- Social Link Pills (Mobile/Tablet: neatly below chat card) -->
-          <div class="flex lg:hidden flex-wrap items-center justify-center gap-2 mt-4">
+          <div class="flex lg:hidden flex-wrap items-center justify-center gap-1.5 mt-2.5 shrink-0">
             {socialLinks.map((link) => (
               <a
                 href={link.href}
                 target={link.external ? '_blank' : undefined}
                 rel={link.external ? 'noopener noreferrer' : undefined}
-                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/90 dark:bg-tokyo-surface/85 text-[#4A4440] dark:text-tokyo-secondary border border-[#E8DFD5] dark:border-tokyo-secondary/20 hover:border-[#EB5E28] hover:text-[#EB5E28] transition-all"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/90 dark:bg-tokyo-surface/85 text-[#4A4440] dark:text-tokyo-secondary border border-[#E8DFD5] dark:border-tokyo-secondary/20 hover:border-[#EB5E28] hover:text-[#EB5E28] transition-all"
               >
                 <Fragment set:html={link.icon} />
                 <span>{link.label}</span>
@@ -352,12 +352,12 @@ const socialLinks = [
     );
   }
 
-  /* Soft, Subtle Warm Outer Aura Behind the Crisp 1px-Border AI Card */
+  /* Soft, Luminous Warm Outer Aura Behind the Crisp 1px-Border AI Card */
   .ai-panel-aura {
     background: radial-gradient(
       ellipse 85% 85% at 50% 50%,
-      rgba(235, 94, 40, 0.14) 0%,
-      rgba(247, 178, 103, 0.12) 45%,
+      rgba(235, 94, 40, 0.16) 0%,
+      rgba(255, 174, 92, 0.14) 45%,
       transparent 75%
     );
     filter: blur(26px);
@@ -369,27 +369,27 @@ const socialLinks = [
   html.dark .ai-panel-aura {
     background: radial-gradient(
       ellipse 85% 85% at 50% 50%,
-      rgba(235, 94, 40, 0.22) 0%,
-      rgba(242, 121, 75, 0.14) 45%,
+      rgba(235, 94, 40, 0.24) 0%,
+      rgba(255, 160, 92, 0.16) 45%,
       transparent 75%
     );
     opacity: 0.75;
   }
 
   #home-ai-studio[data-ai-state="thinking"] .ai-panel-aura {
-    opacity: 0.9;
+    opacity: 0.95;
     animation-duration: 2.2s;
   }
 
-  /* Razor-Thin Orange Aura: Rests on Frame While Waiting, Orbits Smoothly While Thinking */
+  /* Luminous Orange Aura: Glows Brightly in Top-Right Corner While Waiting, Orbits Smoothly While Thinking */
   .ai-thinking-ring {
-    opacity: 0.5;
+    opacity: 0.85;
     transition: opacity 0.45s ease;
   }
 
   .ai-thinking-glow {
-    opacity: 0.28;
-    filter: blur(14px);
+    opacity: 0.58;
+    filter: blur(22px);
     transition: opacity 0.45s ease;
   }
 
@@ -399,16 +399,15 @@ const socialLinks = [
     position: absolute;
     left: 50%;
     top: 50%;
-    width: 150%;
+    width: 165%;
     aspect-ratio: 1 / 1;
     background: conic-gradient(
-      from -45deg,
+      from -68deg,
       transparent 0deg,
-      rgba(247, 178, 103, 0.35) 22deg,
-      #eb5e28 45deg,
-      #ff9f68 52deg,
-      rgba(247, 178, 103, 0.35) 68deg,
-      transparent 90deg,
+      rgba(235, 94, 40, 0.25) 32deg,
+      #ff6b2b 68deg,
+      rgba(235, 94, 40, 0.25) 104deg,
+      transparent 136deg,
       transparent 360deg
     );
     transform: translate(-50%, -50%) rotate(45deg);
@@ -417,11 +416,11 @@ const socialLinks = [
   }
 
   #home-ai-studio[data-ai-state="thinking"] .ai-thinking-ring {
-    opacity: 0.95;
+    opacity: 1;
   }
 
   #home-ai-studio[data-ai-state="thinking"] .ai-thinking-glow {
-    opacity: 0.68;
+    opacity: 0.88;
   }
 
   #home-ai-studio[data-ai-state="thinking"] .ai-thinking-ring::before,
