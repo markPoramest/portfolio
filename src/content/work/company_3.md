@@ -8,9 +8,8 @@ image: "/image/feedme-logo.jpg"
 
 **_Senior Software Engineer (Jun 2026 - Present)_**
 
-- Develop POS applications using Flutter and Vue for the frontend, Node.js and Golang for the backend, while
-  using GitHub Copilot and Claude to speed up development. <br></br>
-- Build AI agents, skills, and MCP tools to help the internal Thailand team work faster and speed up onboarding new merchants onto the POS system. <br></br>
+- Develop and scale core POS applications end-to-end across Flutter, Vue, Node.js, and Golang to support the Thailand market. <br></br>
+- Design and build autonomous AI agents, Agent Skills, and MCP tools to power AI-native workflows for the Thailand team and automate new merchant onboarding onto the POS platform. <br></br>
 - Integrate the POS system with third-party delivery platforms in Thailand.  <br></br>
 - Collaborate closely with the Malaysian engineering team, using English as the primary language to
   communicate and work together.

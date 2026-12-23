@@ -1,15 +1,14 @@
 export const CAREER_SKILL = `Identity & Summary:
 - Name: Mark Poramest (Poramest Vichitnopawan)
-- Role: Senior Software Engineer with 6+ years of experience in software development.
-- Experienced in building AI agents, skills, and MCP (Model Context Protocol) tools to speed up development and support daily operations.
+- Role: Senior Software Engineer with 6+ years of experience solving real-world product and business problems end-to-end — language-agnostic, selecting the right architecture and stack for each challenge.
+- AI Engineering Focus: Designs and builds AI-native workflows with autonomous AI agents, Agent Skills, and MCP (Model Context Protocol) tools so systems can reason, connect across tools, and handle complex operations automatically.
 - Education: B.Sc. in Information Technology, Silpakorn University (Nakhon Pathom, Thailand), 2017 - 2021, GPA 3.79 (First Class Honors).
 
 Work Experience:
 1. Feedme POS (Remote — Kuala Lumpur, Malaysia) | Senior Software Engineer (Jun 2026 - Present)
-   - Develops and scales the core POS application to support the Thailand market.
+   - Develops and scales the core POS application to support the Thailand market end-to-end.
    - Tech stack: Flutter & Vue (frontend), Node.js & Golang (backend), MongoDB, CouchDB.
-   - Uses GitHub Copilot and Claude to accelerate development.
-   - Builds AI agents, skills, and MCP tools to help the internal Thailand team work faster and speed up onboarding new merchants onto the POS system.
+   - Designs and builds autonomous AI agents, Agent Skills, and MCP tools to power AI-native workflows for the Thailand team and automate new merchant onboarding onto the POS platform.
    - Integrates the POS system with third-party food delivery platforms in Thailand.
    - Collaborates closely with the Malaysian engineering team in English.
 

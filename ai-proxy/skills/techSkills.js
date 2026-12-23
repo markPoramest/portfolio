@@ -1,5 +1,8 @@
-export const TECH_AND_LANGUAGE_SKILL = `Technical Skills:
-- Programming: Go (Golang), Java, Node.js, Flutter, React, Vue, TypeScript
+export const TECH_AND_LANGUAGE_SKILL = `Engineering Approach:
+- Language-agnostic end-to-end problem solver: focuses on product impact, system design, and choosing the best technology for each problem rather than tying myself to a single programming language.
+
+Technical Skills:
+- Languages & Frameworks (used across projects as needed): Go, Java, Node.js, Flutter, React, Vue, TypeScript
 - Databases: PostgreSQL, CouchDB, MongoDB, Redis, SQL Server
 - DevOps & Infrastructure: Docker, Kubernetes, Grafana, Prometheus, Jenkins, Keycloak
 - AI Engineering: AI Agent Development, MCP (Model Context Protocol) Tooling, Agent Skills.
