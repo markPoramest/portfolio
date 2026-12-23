@@ -4,6 +4,12 @@ import {
   visitedPrefectureNames
 } from '../data/japanPrefectures';
 
+export interface Props {
+  hideSummaryStats?: boolean;
+}
+
+const { hideSummaryStats = false } = Astro.props;
+
 // Calculate visited stats
 const visitedSet = new Set(visitedPrefectureNames);
 const totalPrefectures = 47; // Official 47 prefectures of Japan
@@ -64,38 +70,40 @@ const allRegionsWithPrefectures = regionMeta.map(rm => {
 const regionsSummary = allRegionsWithPrefectures;
 ---
 
-<div class="w-full flex flex-col space-y-8" id="japan-map-container">
+<div class={`w-full flex flex-col ${hideSummaryStats ? 'lg:h-full lg:min-h-0 space-y-4' : 'space-y-6'}`} id="japan-map-container">
   <!-- Key Stats Header (2 Balanced Highlight Cards) -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-    <div class="bg-wabi-surface/80 dark:bg-tokyo-surface/80 p-6 rounded-2xl border border-wabi-secondary/20 dark:border-tokyo-secondary/20 shadow-sm flex items-center gap-5">
-      <div id="stat-trips-count" class="w-14 h-14 rounded-2xl bg-wabi-accent/10 dark:bg-tokyo-accent/15 flex items-center justify-center text-wabi-accent dark:text-tokyo-accent text-2xl font-black shrink-0 border border-wabi-accent/20 dark:border-tokyo-accent/30 shadow-inner">
-        11
+  {!hideSummaryStats && (
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div class="bg-wabi-surface/80 dark:bg-tokyo-surface/80 p-6 rounded-2xl border border-wabi-secondary/20 dark:border-tokyo-secondary/20 shadow-sm flex items-center gap-5">
+        <div id="stat-trips-count" class="w-14 h-14 rounded-2xl bg-wabi-accent/10 dark:bg-tokyo-accent/15 flex items-center justify-center text-wabi-accent dark:text-tokyo-accent text-2xl font-black shrink-0 border border-wabi-accent/20 dark:border-tokyo-accent/30 shadow-inner">
+          11
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wider text-wabi-secondary dark:text-tokyo-secondary font-semibold">Journeys</p>
+          <h3 class="text-xl md:text-2xl font-bold text-wabi-text dark:text-tokyo-text">Trips to Japan</h3>
+        </div>
       </div>
-      <div>
-        <p class="text-xs uppercase tracking-wider text-wabi-secondary dark:text-tokyo-secondary font-semibold">Journeys</p>
-        <h3 class="text-xl md:text-2xl font-bold text-wabi-text dark:text-tokyo-text">Trips to Japan</h3>
-      </div>
-    </div>
 
-    <div class="bg-wabi-surface/80 dark:bg-tokyo-surface/80 p-6 rounded-2xl border border-wabi-secondary/20 dark:border-tokyo-secondary/20 shadow-sm flex items-center gap-5">
-      <div id="stat-visited-count" class="w-14 h-14 rounded-2xl bg-wabi-accent/10 dark:bg-tokyo-accent/15 flex items-center justify-center text-wabi-accent dark:text-tokyo-accent text-xl font-black shrink-0 border border-wabi-accent/20 dark:border-tokyo-accent/30 shadow-inner">
-        {visitedCount}
-      </div>
-      <div>
-        <p class="text-xs uppercase tracking-wider text-wabi-secondary dark:text-tokyo-secondary font-semibold">Coverage ({visitedPercentage}%)</p>
-        <h3 class="text-xl md:text-2xl font-bold text-wabi-text dark:text-tokyo-text">{visitedCount} of {totalPrefectures} Prefectures Visited</h3>
+      <div class="bg-wabi-surface/80 dark:bg-tokyo-surface/80 p-6 rounded-2xl border border-wabi-secondary/20 dark:border-tokyo-secondary/20 shadow-sm flex items-center gap-5">
+        <div id="stat-visited-count" class="w-14 h-14 rounded-2xl bg-wabi-accent/10 dark:bg-tokyo-accent/15 flex items-center justify-center text-wabi-accent dark:text-tokyo-accent text-xl font-black shrink-0 border border-wabi-accent/20 dark:border-tokyo-accent/30 shadow-inner">
+          {visitedCount}
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-wider text-wabi-secondary dark:text-tokyo-secondary font-semibold">Coverage ({visitedPercentage}%)</p>
+          <h3 class="text-xl md:text-2xl font-bold text-wabi-text dark:text-tokyo-text">{visitedCount} of {totalPrefectures} Prefectures Visited</h3>
+        </div>
       </div>
     </div>
-  </div>
+  )}
 
   <!-- Main Exploration Grid (Equal Width & Equal Height Columns) -->
-  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+  <div class={`grid grid-cols-1 lg:grid-cols-2 items-stretch ${hideSummaryStats ? 'gap-5 lg:flex-1 lg:min-h-0' : 'gap-8'}`}>
 
     <!-- Map Column (Full Height Card) -->
-    <div class="bg-wabi-surface/50 dark:bg-tokyo-surface/40 p-4 sm:p-7 rounded-3xl border border-wabi-secondary/20 dark:border-tokyo-secondary/20 relative shadow-sm flex flex-col justify-between h-full">
+    <div class={`bg-wabi-surface/50 dark:bg-tokyo-surface/40 rounded-3xl border border-wabi-secondary/20 dark:border-tokyo-secondary/20 relative shadow-sm flex flex-col justify-between h-full min-h-0 ${hideSummaryStats ? 'p-4 sm:p-5' : 'p-4 sm:p-7'}`}>
 
       <!-- Map Header: Legend & Active Province Indicator -->
-      <div class="w-full flex items-center justify-between gap-3 mb-4 pb-3 border-b border-wabi-secondary/10 dark:border-tokyo-secondary/10 text-xs sm:text-sm min-h-[42px]">
+      <div class={`w-full flex items-center justify-between gap-3 border-b border-wabi-secondary/10 dark:border-tokyo-secondary/10 text-xs sm:text-sm min-h-[38px] shrink-0 ${hideSummaryStats ? 'mb-2.5 pb-2.5' : 'mb-4 pb-3'}`}>
         <div class="flex items-center gap-4 shrink-0">
           <div class="flex items-center gap-2">
             <span class="w-3.5 h-3.5 rounded-md bg-[#EB5E28] border border-[#c44615] shadow-xs"></span>
@@ -117,7 +125,7 @@ const regionsSummary = allRegionsWithPrefectures;
       </div>
 
       <!-- SVG Map Canvas Wrapper -->
-      <div id="map-canvas-wrapper" class="relative w-full flex-1 aspect-square max-h-[560px] mx-auto flex items-center justify-center select-none my-auto">
+      <div id="map-canvas-wrapper" class={`relative w-full flex-1 min-h-0 aspect-square mx-auto flex items-center justify-center select-none my-auto ${hideSummaryStats ? 'max-h-[min(58vh,480px)]' : 'max-h-[560px]'}`}>
 
         <!-- Okinawa Inset Label -->
         <div class="absolute top-2 left-2 z-10 px-2.5 py-1 rounded-md bg-wabi-bg/90 dark:bg-tokyo-bg/90 border border-wabi-secondary/20 dark:border-tokyo-secondary/20 text-[11px] font-semibold text-wabi-secondary dark:text-tokyo-secondary pointer-events-none backdrop-blur-xs">
@@ -183,53 +191,55 @@ const regionsSummary = allRegionsWithPrefectures;
     </div>
 
     <!-- Exploration Details Column (Matching Full Height & Aligned Bottom) -->
-    <div class="flex flex-col justify-between h-full space-y-6">
+    <div class={`flex flex-col justify-between h-full min-h-0 ${hideSummaryStats ? 'space-y-4' : 'space-y-6'}`}>
 
-      <!-- Regional Progress Completion Bars Card (Compact 2-Column Grid) -->
-      <div class="bg-wabi-card dark:bg-tokyo-card p-5 sm:p-6 rounded-3xl border border-wabi-secondary/20 dark:border-tokyo-secondary/20 shadow-md flex flex-col space-y-3">
-        <div class="flex items-center justify-between pb-2.5 border-b border-wabi-secondary/10 dark:border-tokyo-secondary/10">
-          <h4 class="text-xs sm:text-sm uppercase tracking-wider font-bold text-wabi-text dark:text-tokyo-text flex items-center gap-2">
-            <svg class="w-4 h-4 text-wabi-accent dark:text-tokyo-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-            </svg>
-            Regional Progress
-          </h4>
-          <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-wabi-accent/10 dark:bg-tokyo-accent/15 text-wabi-accent dark:text-tokyo-accent border border-wabi-accent/20 dark:border-tokyo-accent/30 font-mono">
-            {visitedCount} / {totalPrefectures} ({visitedPercentage}%)
-          </span>
-        </div>
+      <!-- Regional Progress Completion Bars Card (Hidden in compact scrollytelling mode so all 47 prefectures show without scrolling) -->
+      {!hideSummaryStats && (
+        <div class="bg-wabi-card dark:bg-tokyo-card p-5 sm:p-6 rounded-3xl border border-wabi-secondary/20 dark:border-tokyo-secondary/20 shadow-md flex flex-col shrink-0 space-y-3">
+          <div class="flex items-center justify-between pb-2.5 border-b border-wabi-secondary/10 dark:border-tokyo-secondary/10">
+            <h4 class="text-xs sm:text-sm uppercase tracking-wider font-bold text-wabi-text dark:text-tokyo-text flex items-center gap-2">
+              <svg class="w-4 h-4 text-wabi-accent dark:text-tokyo-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+              Regional Progress
+            </h4>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-wabi-accent/10 dark:bg-tokyo-accent/15 text-wabi-accent dark:text-tokyo-accent border border-wabi-accent/20 dark:border-tokyo-accent/30 font-mono">
+              {visitedCount} / {totalPrefectures} ({visitedPercentage}%)
+            </span>
+          </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5 pt-1">
-          {regionsSummary.map(r => {
-            const pct = Math.round((r.visited / r.total) * 100);
-            return (
-              <div
-                class="region-progress-row cursor-pointer group/row"
-                data-region={r.name.toLowerCase()}
-              >
-                <div class="flex items-center justify-between text-xs mb-1">
-                  <span class="font-semibold text-wabi-text dark:text-tokyo-text group-hover/row:text-wabi-accent dark:group-hover/row:text-tokyo-accent transition-colors">
-                    {r.name} <span class="text-[11px] font-serif opacity-60">({r.nameJa})</span>
-                  </span>
-                  <span class="font-mono text-wabi-secondary dark:text-tokyo-secondary text-[11px]">
-                    {r.visited}/{r.total} <span class="opacity-70">({pct}%)</span>
-                  </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-2.5 pt-1">
+            {regionsSummary.map(r => {
+              const pct = Math.round((r.visited / r.total) * 100);
+              return (
+                <div
+                  class="region-progress-row cursor-pointer group/row"
+                  data-region={r.name.toLowerCase()}
+                >
+                  <div class="flex items-center justify-between text-xs mb-1">
+                    <span class="font-semibold text-wabi-text dark:text-tokyo-text group-hover/row:text-wabi-accent dark:group-hover/row:text-tokyo-accent transition-colors">
+                      {r.name} <span class="text-[11px] font-serif opacity-60">({r.nameJa})</span>
+                    </span>
+                    <span class="font-mono text-wabi-secondary dark:text-tokyo-secondary text-[11px]">
+                      {r.visited}/{r.total} <span class="opacity-70">({pct}%)</span>
+                    </span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-wabi-secondary/15 dark:bg-tokyo-secondary/20 overflow-hidden">
+                    <div
+                      class={`h-full rounded-full transition-all duration-500 ${pct > 0 ? 'bg-wabi-accent dark:bg-tokyo-accent' : 'bg-transparent'}`}
+                      style={`width: ${pct}%`}
+                    ></div>
+                  </div>
                 </div>
-                <div class="w-full h-1.5 rounded-full bg-wabi-secondary/15 dark:bg-tokyo-secondary/20 overflow-hidden">
-                  <div
-                    class={`h-full rounded-full transition-all duration-500 ${pct > 0 ? 'bg-wabi-accent dark:bg-tokyo-accent' : 'bg-transparent'}`}
-                    style={`width: ${pct}%`}
-                  ></div>
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
       <!-- All Prefectures by Region Card (All 47 Shown, Non-Visited Disabled) -->
-      <div class="bg-wabi-card dark:bg-tokyo-card p-5 sm:p-6 rounded-3xl border border-wabi-secondary/20 dark:border-tokyo-secondary/20 shadow-md flex flex-col flex-1 space-y-3">
-        <div class="flex items-center justify-between pb-2.5 border-b border-wabi-secondary/10 dark:border-tokyo-secondary/10">
+      <div class={`bg-wabi-card dark:bg-tokyo-card rounded-3xl border border-wabi-secondary/20 dark:border-tokyo-secondary/20 shadow-md flex flex-col flex-1 min-h-0 ${hideSummaryStats ? 'p-3.5 sm:p-4 space-y-2 overflow-hidden' : 'p-5 sm:p-6 space-y-3'}`}>
+        <div class={`flex items-center justify-between border-b border-wabi-secondary/10 dark:border-tokyo-secondary/10 shrink-0 ${hideSummaryStats ? 'pb-1.5' : 'pb-2.5'}`}>
           <h4 class="text-xs sm:text-sm uppercase tracking-wider font-bold text-wabi-text dark:text-tokyo-text flex items-center gap-2">
             <svg class="w-4 h-4 text-wabi-accent dark:text-tokyo-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -237,15 +247,18 @@ const regionsSummary = allRegionsWithPrefectures;
             </svg>
             Prefectures by Region
           </h4>
-          <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-wabi-accent/10 dark:bg-tokyo-accent/15 text-wabi-accent dark:text-tokyo-accent border border-wabi-accent/20 dark:border-tokyo-accent/30 font-mono">
+          <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-wabi-accent/10 dark:bg-tokyo-accent/15 text-wabi-accent dark:text-tokyo-accent border border-wabi-accent/20 dark:border-tokyo-accent/30 font-mono">
             {visitedCount} / {totalPrefectures} Visited
           </span>
         </div>
 
-        <div class="space-y-3 pt-0.5 overflow-y-auto max-h-[380px] sm:max-h-[420px] pr-1">
+        <div
+          id="prefectures-region-list"
+          class={`overflow-y-auto pr-1 ${hideSummaryStats ? 'flex-1 min-h-0 flex flex-col justify-between gap-1.5 py-0.5' : 'space-y-3 pt-0.5 max-h-[380px] sm:max-h-[420px]'}`}
+        >
           {allRegionsWithPrefectures.map(r => (
-            <div class="space-y-1">
-              <div class="flex items-center justify-between text-xs">
+            <div class={hideSummaryStats ? 'space-y-0.5' : 'space-y-1'}>
+              <div class="flex items-center justify-between">
                 <span class="font-bold text-wabi-accent dark:text-tokyo-accent uppercase tracking-wider text-[11px] flex items-center gap-1.5">
                   {r.name}
                   <span class="text-[10px] font-serif opacity-60">({r.nameJa})</span>
@@ -254,12 +267,12 @@ const regionsSummary = allRegionsWithPrefectures;
                   {r.visited} / {r.total} visited
                 </span>
               </div>
-              <div class="flex flex-wrap gap-1.5">
+              <div class={`flex flex-wrap ${hideSummaryStats ? 'gap-1' : 'gap-1.5'}`}>
                 {r.prefectures.map(p => {
                   const isVisited = visitedSet.has(p.romaji) || (p.romaji === 'Hokkaido' && (visitedSet.has('Hokkaido') || visitedSet.has('Dounan & Douou')));
                   return (
                     <span
-                      class={`prefecture-pill px-2.5 py-1 text-xs rounded-lg font-medium transition-all cursor-pointer ${
+                      class={`prefecture-pill font-medium transition-all cursor-pointer ${hideSummaryStats ? 'px-2 py-[3px] text-[11px] leading-tight rounded-md' : 'px-2.5 py-1 text-xs rounded-lg'} ${
                         isVisited
                           ? 'bg-[#EB5E28]/10 text-wabi-text dark:text-tokyo-text border border-[#EB5E28]/40 hover:bg-[#EB5E28] hover:text-white dark:hover:text-white font-semibold shadow-2xs'
                           : 'bg-wabi-surface/40 dark:bg-tokyo-surface/25 text-wabi-secondary/40 dark:text-tokyo-secondary/35 border border-wabi-secondary/10 dark:border-tokyo-secondary/10 hover:border-wabi-secondary/30 hover:text-wabi-secondary dark:hover:text-tokyo-secondary opacity-50 hover:opacity-90'

@@ -1,187 +1,347 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PassionsIntroHero from '../components/PassionsIntroHero.astro';
 import JapanMap from '../components/JapanMap.astro';
 import { visitedPrefectureNames } from '../data/japanPrefectures';
 
-const jpopArtists = ["Yuuri", "Mrs. GREEN APPLE", "Back Number", "Official Hige Dandism"];
-const animeList = ["Kimetsu no Yaiba", "Jujutsu Kaisen", "Attack on Titan", "DAN DA DAN"];
-
-const profileCarouselImages = [
-  "/portfolio/image/japan-carousel/001.jpg",
-  "/portfolio/image/japan-carousel/002.jpg",
-  "/portfolio/image/japan-carousel/003.jpg",
-  "/portfolio/image/japan-carousel/004.jpg",
-  "/portfolio/image/japan-carousel/005.jpg",
+const storyNavDots = [
+  { id: 'passions-intro-hero', label: '01 Journey' },
+  { id: 'passions-jlpt-section', label: '02 JLPT N2' },
+  { id: 'passions-map-section', label: '03 Japan Map' },
+  { id: 'passions-brand-section', label: '04 Nihon Tabi' },
 ];
 ---
 
 <Layout title="My Passion for Japan">
-  <div class="relative min-h-screen w-full overflow-hidden">
-    <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-wabi-secondary/5 dark:from-tokyo-secondary/10 via-transparent to-transparent"></div>
+  <!-- Right-Side Vertical Chapter Progress Dots (Desktop) -->
+  <nav
+    id="passions-dot-nav"
+    aria-label="Passions chapters"
+    class="fixed right-5 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-end gap-3.5"
+  >
+    {storyNavDots.map((dot, idx) => (
+      <button
+        type="button"
+        data-target={dot.id}
+        data-dot-index={idx}
+        aria-label={`Go to ${dot.label}`}
+        class="story-dot-btn group flex items-center gap-2.5 cursor-pointer focus:outline-none"
+      >
+        <span class="story-dot-label px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/90 dark:bg-tokyo-surface/90 text-[#5C544E] dark:text-tokyo-secondary border border-[#E8DFD5] dark:border-tokyo-secondary/20 shadow-xs opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none whitespace-nowrap">
+          {dot.label}
+        </span>
+        <span class="story-dot-circle w-2.5 h-2.5 rounded-full bg-[#D5CAB9] dark:bg-tokyo-secondary/40 ring-4 ring-transparent transition-all duration-300 group-hover:bg-[#EB5E28]/70"></span>
+      </button>
+    ))}
+  </nav>
 
-    <div class="container mx-auto px-6 py-24 relative z-10">
+  <!-- 4-Chapter Full-Screen Editorial Scrollytelling Container -->
+  <div
+    id="passions-scroll-root"
+    class="h-[100dvh] w-full overflow-y-auto overflow-x-hidden bg-[#FFF9F2] dark:bg-tokyo-bg"
+  >
+    <!-- CHAPTER 01: Full-Screen Japan Journey Intro (1->11 Trips & 1->31 Prefectures Orange Map) -->
+    <PassionsIntroHero />
 
-      <!-- Profile Auto Carousel and Header Section -->
-      <div class="flex flex-col items-center mb-20">
-        <!-- Infinite Scrolling Marquee Container -->
-        <div class="relative w-full max-w-8xl h-64 md:h-72 overflow-hidden mb-8 group marquee-mask" id="profile-marquee">
-
-          <div class="flex w-max h-full animate-marquee group-hover:[animation-play-state:paused]">
-            <!-- Render images twice for seamless loop -->
-            {[...profileCarouselImages, ...profileCarouselImages].map((img, index) => (
-              <div class="flex-shrink-0 w-64 md:w-80 h-full mx-4">
-                <img
-                  src={img}
-                  alt={`Profile in Japan ${index + 1}`}
-                  class="w-full h-full object-cover rounded-2xl shadow-xl border-2 border-wabi-secondary/10 dark:border-tokyo-secondary/10"
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div class="text-center">
-          <h1 class="text-4xl md:text-6xl font-bold text-wabi-text dark:text-tokyo-text tracking-tight mb-6">
-            Beyond the Code: <br class="md:hidden" />
-            <span class="text-wabi-accent dark:text-tokyo-accent">My Love for Japan</span>
-          </h1>
-          <p class="text-lg md:text-xl text-wabi-secondary dark:text-tokyo-secondary max-w-3xl mx-auto leading-relaxed">
-            My love for Japan inspired me to teach myself the language, and I’m proud to have reached the N2 level.
-          </p>
-        </div>
+    <!-- CHAPTER 02: Editorial Split — Beyond the Code & Self-Taught JLPT N2 + Vertical Photo Filmstrip -->
+    <section
+      id="passions-jlpt-section"
+      data-story-section="1"
+      class="relative min-h-[100dvh] lg:h-[100dvh] w-full flex flex-col justify-center overflow-hidden"
+    >
+      <!-- Subtle Ambient Glow & Floating Editorial Kanji Watermark -->
+      <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_22%_50%,rgba(235,94,40,0.08),transparent_55%)] dark:bg-[radial-gradient(circle_at_22%_50%,rgba(235,94,40,0.14),transparent_55%)]"></div>
+      <div
+        aria-hidden="true"
+        class="kanji-float pointer-events-none select-none absolute -left-8 sm:left-4 top-1/2 -translate-y-1/2 font-serif font-bold text-[34vw] lg:text-[21vw] leading-none text-[#1F1F1F]/[0.035] dark:text-white/[0.04] tracking-tighter"
+      >
+        日本語
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 auto-rows-auto">
+      <div class="container mx-auto max-w-6xl px-5 sm:px-8 relative z-10 h-full flex flex-col justify-between pt-24 pb-8 lg:pt-24 lg:pb-10">
+        <!-- Centered Chapter Eyebrow (Matches Chapters 01, 03, 04) -->
+        <div class="story-reveal flex justify-center mb-6 lg:mb-0" style="--reveal-delay: 0ms;">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 dark:bg-tokyo-surface/85 backdrop-blur-md border border-[#E8DFD5] dark:border-tokyo-secondary/25 shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-[#EB5E28]"></span>
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#5C544E] dark:text-tokyo-secondary">
+              02 · The Language
+            </span>
+          </div>
+        </div>
 
-        <!-- Language Learning -->
-        <div class="lg:col-span-1 group relative bg-wabi-bg dark:bg-tokyo-bg p-8 rounded-2xl border border-wabi-secondary/20 dark:border-tokyo-secondary/20 shadow-lg flex flex-col justify-between animate-on-scroll">
-          <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity duration-500 group-hover:scale-110 transform">
-            <span class="text-9xl font-bold text-wabi-text dark:text-tokyo-text pointer-events-none">学</span>
-          </div>
-          <div class="relative z-10 mb-8">
-            <h2 class="text-3xl font-bold text-wabi-text dark:text-tokyo-text mb-4">Language</h2>
-            <p class="text-wabi-secondary dark:text-tokyo-secondary text-lg">
-              I've dedicated years to mastering the Japanese language, providing a challenging yet rewarding mental workout.
+        <div class="flex-1 flex items-center">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center w-full">
+            <!-- Left Column: Editorial Story & JLPT N2 -->
+            <div class="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
+              <h1
+                class="story-reveal text-4xl sm:text-5xl xl:text-6xl font-black tracking-tight leading-[1.08] text-[#1F1F1F] dark:text-tokyo-text mb-5"
+                style="--reveal-delay: 100ms;"
+              >
+                Self-Taught to <br />
+                <span class="text-[#EB5E28]">JLPT N2</span>
+              </h1>
+
+            <p
+              class="story-reveal text-base sm:text-lg text-[#5C544E] dark:text-tokyo-secondary max-w-lg leading-relaxed mb-8"
+              style="--reveal-delay: 190ms;"
+            >
+              I taught myself Japanese step by step alongside my full-time engineering work — studying consistently every day until I passed JLPT N2.
             </p>
+
+            <!-- Animated JLPT Progression Stepper (N5 -> N4 -> N3 -> N2) -->
+            <div
+              class="story-reveal w-full max-w-md"
+              style="--reveal-delay: 250ms;"
+            >
+              <div class="relative grid grid-cols-4 items-start">
+                <!-- Background Track Centered Through the 40px Node Circles (top-5 = 20px) -->
+                <div class="absolute left-[12.5%] right-[12.5%] top-5 -translate-y-1/2 h-1 rounded-full bg-[#E8DFD5] dark:bg-tokyo-secondary/20 overflow-hidden">
+                  <div class="jlpt-track-fill h-full w-0 bg-gradient-to-r from-[#F7B267] to-[#EB5E28] rounded-full"></div>
+                </div>
+                {['N5', 'N4', 'N3', 'N2'].map((level, idx) => (
+                  <div
+                    class={`jlpt-step relative z-10 flex flex-col items-center ${level === 'N2' ? 'jlpt-step-final' : ''}`}
+                    style={`--step-delay: ${350 + idx * 220}ms;`}
+                  >
+                    <span class={`jlpt-step-badge w-10 h-10 rounded-full flex items-center justify-center text-xs font-black border-2 transition-all duration-500 ${level === 'N2' ? 'scale-110' : ''}`}>
+                      {level}
+                    </span>
+                    {level === 'N5' && (
+                      <span class="mt-2.5 text-[11px] font-semibold text-[#736D65] dark:text-tokyo-secondary text-center">
+                        Start
+                      </span>
+                    )}
+                    {level === 'N2' && (
+                      <span class="mt-2.5 text-[11px] font-bold text-[#EB5E28] text-center whitespace-nowrap">
+                        Certified
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
-          <div class="relative z-10 mt-auto">
-            <button id="openCertModal" class="inline-flex items-center gap-2 px-6 py-3 bg-wabi-accent text-wabi-bg dark:bg-tokyo-accent dark:text-tokyo-bg rounded-full font-bold text-lg shadow-md hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-wabi-bg dark:focus:ring-offset-tokyo-bg focus:ring-wabi-accent dark:focus:ring-tokyo-accent cursor-pointer">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
-              JLPT N2 Certified
+
+          <!-- Right Column: Clean Portrait JLPT N2 Certificate (No Side Background Bars) -->
+          <div
+            class="cert-3d-reveal lg:col-span-6 flex items-center justify-center w-full"
+          >
+            <button
+              type="button"
+              id="openCertPreview"
+              class="group relative inline-block cursor-pointer focus:outline-none cert-float-wrap"
+              aria-label="Enlarge JLPT N2 Certificate"
+            >
+              <!-- Soft Warm Orange Aura Behind Certificate -->
+              <div class="absolute -inset-5 rounded-3xl bg-gradient-to-tr from-[#EB5E28]/22 via-amber-300/15 to-transparent blur-2xl opacity-70 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+
+              <!-- Tight Image-Only Certificate Card -->
+              <div
+                id="cert-tilt-card"
+                class="cert-card-stage relative rounded-2xl border border-[#E8DFD5] dark:border-tokyo-secondary/25 shadow-[0_24px_60px_-12px_rgba(31,31,31,0.18)] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.65)] group-hover:border-[#EB5E28]/50 transition-all duration-300 overflow-hidden"
+              >
+                <!-- Luminous Foil Sheen Sweep -->
+                <div class="cert-sheen pointer-events-none absolute inset-0 z-20"></div>
+                <img
+                  src="/portfolio/cert/jlpt-n2.jpg"
+                  alt="JLPT N2 Certificate"
+                  class="block max-h-[62vh] sm:max-h-[66vh] w-auto object-contain group-hover:scale-[1.015] transition-transform duration-500"
+                />
+                <!-- Subtle Zoom Hint Pill (Appears Only on Hover) -->
+                <span class="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#1F1F1F]/75 text-white backdrop-blur-md opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6" />
+                  </svg>
+                  <span>Zoom</span>
+                </span>
+              </div>
             </button>
           </div>
-        </div>
-
-        <!-- Japanese Culture -->
-        <div class="lg:col-span-2 group relative bg-gradient-to-br from-wabi-bg to-wabi-secondary/5 dark:from-tokyo-bg dark:to-tokyo-secondary/10 p-8 rounded-2xl border border-wabi-secondary/20 dark:border-tokyo-secondary/20 shadow-lg flex flex-col justify-center animate-on-scroll" style="transition-delay: 100ms;">
-          <h2 class="text-3xl font-bold text-wabi-text dark:text-tokyo-text mb-6">Culture & Media</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div class="bg-wabi-bg/50 dark:bg-tokyo-bg/50 p-6 rounded-xl border border-wabi-secondary/10 dark:border-tokyo-secondary/10 shadow-sm">
-               <h3 class="text-xl font-bold text-wabi-accent dark:text-tokyo-accent mb-4 flex items-center gap-2">
-                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
-                 Favorite J-Pop Artists
-               </h3>
-               <ul class="space-y-3">
-                 {jpopArtists.map(artist => <li class="flex items-center gap-3 text-wabi-text dark:text-tokyo-text font-medium text-lg"><span class="w-2 h-2 bg-wabi-secondary dark:bg-tokyo-secondary rounded-full"></span> {artist}</li>)}
-               </ul>
-            </div>
-            <div class="bg-wabi-bg/50 dark:bg-tokyo-bg/50 p-6 rounded-xl border border-wabi-secondary/10 dark:border-tokyo-secondary/10 shadow-sm">
-               <h3 class="text-xl font-bold text-wabi-accent dark:text-tokyo-accent mb-4 flex items-center gap-2">
-                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"></path></svg>
-                 Favorite Anime
-               </h3>
-               <ul class="space-y-3">
-                 {animeList.map(anime => <li class="flex items-center gap-3 text-wabi-text dark:text-tokyo-text font-medium text-lg"><span class="w-2 h-2 bg-wabi-secondary dark:bg-tokyo-secondary rounded-full"></span> {anime}</li>)}
-               </ul>
-            </div>
           </div>
         </div>
-
-        <!-- Travel Footprint: Interactive Japan Map -->
-        <div class="lg:col-span-3 group relative bg-wabi-bg dark:bg-tokyo-bg p-6 sm:p-10 rounded-3xl border border-wabi-secondary/20 dark:border-tokyo-secondary/20 shadow-lg flex flex-col justify-center text-left animate-on-scroll" style="transition-delay: 200ms;">
-          <div class="flex items-center gap-4 mb-4">
-            <div class="w-14 h-14 bg-wabi-accent/10 dark:bg-tokyo-accent/10 text-wabi-accent dark:text-tokyo-accent rounded-2xl flex items-center justify-center text-2xl font-black shadow-inner border border-wabi-accent/20 dark:border-tokyo-accent/20">
-              🗾
-            </div>
-            <div>
-              <h2 id="travel-footprint-title" class="text-3xl font-bold text-wabi-text dark:text-tokyo-text cursor-default select-none">Travel Footprint</h2>
-              <p class="text-sm font-medium text-wabi-accent dark:text-tokyo-accent">Interactive Prefecture Map of Japan</p>
-            </div>
-          </div>
-          <p class="text-wabi-secondary dark:text-tokyo-secondary text-lg mb-8 leading-relaxed max-w-3xl">
-            My love for exploring Japan has taken me through <strong class="text-wabi-accent dark:text-tokyo-accent font-bold">{visitedPrefectureNames.length} of 47 prefectures</strong> across Hokkaido, Honshu, and Kyushu. Explore the interactive map below to view the regions and provinces I've visited.
-          </p>
-
-          <JapanMap />
-        </div>
-
-        <!-- Mark no Nihon Tabi -->
-        <div class="lg:col-span-3 group relative bg-gradient-to-br from-wabi-bg to-wabi-secondary/5 dark:from-tokyo-bg dark:to-tokyo-secondary/10 p-8 md:p-12 rounded-2xl border border-wabi-secondary/20 dark:border-tokyo-secondary/20 shadow-lg flex flex-col md:flex-row items-center gap-12 animate-on-scroll" style="transition-delay: 300ms;">
-
-          <!-- Left Column: Logo Frame and Text -->
-          <div class="md:w-1/2 flex flex-col sm:flex-row items-center text-center sm:text-left gap-8">
-
-            <!-- Logo Frame -->
-            <div class="w-32 h-32 md:w-36 md:h-36 shrink-0 rounded-3xl bg-wabi-bg dark:bg-tokyo-bg border border-wabi-secondary/20 dark:border-tokyo-secondary/20 shadow-md flex items-center justify-center overflow-hidden transition-transform duration-300 hover:scale-105">
-              <img src="/portfolio/image/mark-no-nihon-tabi-logo.jpg" alt="Mark no Nihon Tabi Logo" class="w-full h-full object-cover">
-            </div>
-
-            <div>
-              <h2 class="text-3xl md:text-4xl font-bold text-wabi-text dark:text-tokyo-text mb-4">Mark no Nihon Tabi</h2>
-              <p class="text-md md:text-lg text-wabi-secondary dark:text-tokyo-secondary leading-relaxed">
-                Discover my recommended tourist spots, hidden gems, and comprehensive travel guides. Follow my journey across Japan on social media!
-              </p>
-            </div>
-          </div>
-
-          <!-- Right Column: Social Links -->
-          <div class="md:w-1/2 w-full">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 lg:gap-6">
-              <!-- Facebook -->
-              <a href="https://www.facebook.com/marknonihontabi" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-6 bg-wabi-bg dark:bg-tokyo-bg border border-wabi-secondary/20 dark:border-tokyo-secondary/20 rounded-xl hover:border-[#1877F2] dark:hover:border-[#1877F2] hover:shadow-lg transition-all duration-300 group/link">
-                <svg class="w-10 h-10 text-[#1877F2] mb-3 group-hover/link:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                <span class="font-bold text-wabi-text dark:text-tokyo-text">Facebook</span>
-              </a>
-
-              <!-- YouTube -->
-              <a href="https://youtube.com/@marknonihontabi" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-6 bg-wabi-bg dark:bg-tokyo-bg border border-wabi-secondary/20 dark:border-tokyo-secondary/20 rounded-xl hover:border-[#FF0000] dark:hover:border-[#FF0000] hover:shadow-lg transition-all duration-300 group/link">
-                <svg class="w-10 h-10 text-[#FF0000] mb-3 group-hover/link:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                <span class="font-bold text-wabi-text dark:text-tokyo-text">YouTube</span>
-              </a>
-
-              <!-- TikTok -->
-              <a href="https://www.tiktok.com/@marknonihontabi" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center p-6 bg-wabi-bg dark:bg-tokyo-bg border border-wabi-secondary/20 dark:border-tokyo-secondary/20 rounded-xl hover:border-wabi-text dark:hover:border-white hover:shadow-lg transition-all duration-300 group/link">
-                <svg class="w-10 h-10 text-wabi-text dark:text-tokyo-text mb-3 group-hover/link:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-                <span class="font-bold text-wabi-text dark:text-tokyo-text">TikTok</span>
-              </a>
-            </div>
-          </div>
-        </div>
-
       </div>
-    </div>
+    </section>
+
+    <!-- CHAPTER 03: Frameless Full-Width Interactive Travel Footprint Map (Fits 100dvh on Desktop) -->
+    <section
+      id="passions-map-section"
+      data-story-section="2"
+      class="relative min-h-[100dvh] lg:h-[100dvh] w-full flex flex-col justify-center pt-20 pb-6 lg:overflow-hidden"
+    >
+      <div class="container mx-auto max-w-6xl px-5 sm:px-8 relative z-10 flex-1 min-h-0 flex flex-col">
+        <!-- Centered Chapter Eyebrow & Compact Editorial Header -->
+        <div
+          class="story-reveal flex flex-col items-center text-center mb-4 shrink-0"
+          style="--reveal-delay: 0ms;"
+        >
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/85 dark:bg-tokyo-surface/85 border border-[#E8DFD5] dark:border-tokyo-secondary/25 shadow-xs mb-2">
+            <span class="w-2 h-2 rounded-full bg-[#EB5E28]"></span>
+            <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#5C544E] dark:text-tokyo-secondary">
+              03 · The Footprint
+            </span>
+          </div>
+          <h2
+            id="travel-footprint-title"
+            class="text-2xl sm:text-3xl font-black tracking-tight text-[#1F1F1F] dark:text-tokyo-text cursor-default select-none"
+          >
+            Interactive <span class="text-[#EB5E28]">Japan Map</span>
+          </h2>
+          <p class="mt-1 text-xs sm:text-sm font-medium text-[#5C544E] dark:text-tokyo-secondary">
+            Hover or tap any of the <strong class="text-[#EB5E28]">{visitedPrefectureNames.length} visited prefectures</strong> to explore by region.
+          </p>
+        </div>
+
+        <!-- Frameless Interactive Map (Summary stats hidden since Chapter 01 showcases them) -->
+        <div class="story-reveal flex-1 min-h-0 flex flex-col" style="--reveal-delay: 120ms;">
+          <JapanMap hideSummaryStats={true} />
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04: Cinematic Finale — Mark no Nihon Tabi -->
+    <section
+      id="passions-brand-section"
+      data-story-section="3"
+      class="relative min-h-[100dvh] lg:h-[100dvh] w-full flex flex-col justify-between overflow-hidden pt-24 pb-8"
+    >
+      <!-- Ambient Radial Finale Glow & Floating Serif Watermark -->
+      <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_50%_45%,rgba(235,94,40,0.11),transparent_60%)] dark:bg-[radial-gradient(circle_at_50%_45%,rgba(235,94,40,0.18),transparent_60%)]"></div>
+      <div
+        aria-hidden="true"
+        class="kanji-finale-float pointer-events-none select-none absolute inset-0 flex items-center justify-center font-serif font-bold text-[28vw] lg:text-[18vw] leading-none text-[#1F1F1F]/[0.035] dark:text-white/[0.04] tracking-widest"
+      >
+        日本旅
+      </div>
+
+      <div class="container mx-auto max-w-4xl px-5 sm:px-8 relative z-10 flex-1 flex flex-col items-center justify-center text-center">
+        <!-- Chapter Eyebrow -->
+        <div
+          class="story-reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 dark:bg-tokyo-surface/85 backdrop-blur-md border border-[#E8DFD5] dark:border-tokyo-secondary/25 shadow-xs mb-7"
+          style="--reveal-delay: 0ms;"
+        >
+          <span class="w-2 h-2 rounded-full bg-[#EB5E28] animate-pulse"></span>
+          <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#5C544E] dark:text-tokyo-secondary">
+            04 · The Storyteller
+          </span>
+        </div>
+
+        <!-- Clean Floating Brand Logo -->
+        <div class="finale-emblem-reveal relative mb-7">
+          <div class="finale-emblem-float relative flex items-center justify-center">
+            <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-[#EB5E28]/25 via-amber-400/15 to-transparent blur-xl opacity-75 pointer-events-none"></div>
+            <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white dark:bg-tokyo-surface border-2 border-white dark:border-tokyo-secondary/30 shadow-xl overflow-hidden transition-transform duration-500 hover:scale-105">
+              <img src="/portfolio/image/mark-no-nihon-tabi-logo.jpg" alt="Mark no Nihon Tabi Logo" class="w-full h-full object-cover" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Giant Finale Title -->
+        <h2
+          class="story-reveal text-4xl sm:text-6xl font-black tracking-tight text-[#1F1F1F] dark:text-tokyo-text mb-4"
+          style="--reveal-delay: 160ms;"
+        >
+          Mark no <span class="text-[#EB5E28]">Nihon Tabi</span>
+        </h2>
+
+        <p
+          class="story-reveal text-base sm:text-lg text-[#5C544E] dark:text-tokyo-secondary max-w-xl mx-auto leading-relaxed mb-10"
+          style="--reveal-delay: 230ms;"
+        >
+          Sharing hidden gems, off-the-beaten-path prefectures, and practical Japan travel guides across social media.
+        </p>
+
+        <!-- 3 Glassmorphic Platform Tiles with Staggered Spring Reveal & Hover Shine -->
+        <div class="w-full max-w-2xl grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Facebook -->
+          <a
+            href="https://www.facebook.com/marknonihontabi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-card-reveal group/link relative overflow-hidden flex flex-col items-center justify-center p-6 rounded-2xl bg-white/85 dark:bg-tokyo-surface/75 backdrop-blur-md border border-[#E8DFD5] dark:border-tokyo-secondary/20 hover:border-[#1877F2] dark:hover:border-[#1877F2] hover:-translate-y-1.5 hover:shadow-[0_14px_32px_rgba(24,119,242,0.18)] transition-all duration-300"
+            style="--social-delay: 280ms;"
+          >
+            <span class="social-hover-shine pointer-events-none absolute inset-0"></span>
+            <svg class="w-10 h-10 text-[#1877F2] mb-3 group-hover/link:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+            </svg>
+            <span class="font-bold text-base text-[#1F1F1F] dark:text-tokyo-text">Facebook</span>
+            <span class="text-xs text-[#736D65] dark:text-tokyo-secondary mt-1">@marknonihontabi ↗</span>
+          </a>
+
+          <!-- YouTube -->
+          <a
+            href="https://youtube.com/@marknonihontabi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-card-reveal group/link relative overflow-hidden flex flex-col items-center justify-center p-6 rounded-2xl bg-white/85 dark:bg-tokyo-surface/75 backdrop-blur-md border border-[#E8DFD5] dark:border-tokyo-secondary/20 hover:border-[#FF0000] dark:hover:border-[#FF0000] hover:-translate-y-1.5 hover:shadow-[0_14px_32px_rgba(255,0,0,0.18)] transition-all duration-300"
+            style="--social-delay: 400ms;"
+          >
+            <span class="social-hover-shine pointer-events-none absolute inset-0"></span>
+            <svg class="w-10 h-10 text-[#FF0000] mb-3 group-hover/link:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+            <span class="font-bold text-base text-[#1F1F1F] dark:text-tokyo-text">YouTube</span>
+            <span class="text-xs text-[#736D65] dark:text-tokyo-secondary mt-1">@marknonihontabi ↗</span>
+          </a>
+
+          <!-- TikTok -->
+          <a
+            href="https://www.tiktok.com/@marknonihontabi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-card-reveal group/link relative overflow-hidden flex flex-col items-center justify-center p-6 rounded-2xl bg-white/85 dark:bg-tokyo-surface/75 backdrop-blur-md border border-[#E8DFD5] dark:border-tokyo-secondary/20 hover:border-[#1F1F1F] dark:hover:border-white hover:-translate-y-1.5 hover:shadow-[0_14px_32px_rgba(31,31,31,0.16)] transition-all duration-300"
+            style="--social-delay: 520ms;"
+          >
+            <span class="social-hover-shine pointer-events-none absolute inset-0"></span>
+            <svg class="w-10 h-10 text-[#1F1F1F] dark:text-tokyo-text mb-3 group-hover/link:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+            </svg>
+            <span class="font-bold text-base text-[#1F1F1F] dark:text-tokyo-text">TikTok</span>
+            <span class="text-xs text-[#736D65] dark:text-tokyo-secondary mt-1">@marknonihontabi ↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Back to Top Cue -->
+      <div class="relative z-10 flex justify-center pt-4">
+        <button
+          id="passions-back-top-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-[0.14em] bg-white/80 dark:bg-tokyo-surface/80 text-[#5C544E] dark:text-tokyo-secondary border border-[#E8DFD5] dark:border-tokyo-secondary/25 hover:border-[#EB5E28] hover:text-[#EB5E28] transition-all cursor-pointer shadow-xs"
+        >
+          <span>Back to Top</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 15l7-7 7 7" />
+          </svg>
+        </button>
+      </div>
+    </section>
   </div>
 
   <!-- JLPT Certificate Modal -->
   <div id="certModal" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-black/70 backdrop-blur-sm transition-opacity duration-300 opacity-0">
     <div id="modalContent" class="bg-wabi-bg dark:bg-tokyo-bg rounded-2xl shadow-2xl w-full max-w-3xl mx-4 p-4 relative transform scale-95 transition-all duration-300">
-      <button id="closeCertModal" class="absolute -top-4 -right-4 w-10 h-10 bg-wabi-accent text-wabi-bg rounded-full flex items-center justify-center shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-wabi-accent hover:opacity-90 z-10">
+      <button id="closeCertModal" class="absolute -top-4 -right-4 w-10 h-10 bg-wabi-accent text-wabi-bg rounded-full flex items-center justify-center shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-wabi-accent hover:opacity-90 z-10 cursor-pointer">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
       </button>
       <div class="w-full h-full min-h-[400px] flex items-center justify-center bg-wabi-secondary/10 dark:bg-tokyo-secondary/10 rounded-lg overflow-hidden">
-         <!-- Replace this img src with your actual certificate image path -->
-         <img src="/portfolio/cert/jlpt-n2.jpg" alt="JLPT N2 Certificate" class="max-w-full max-h-[80vh] object-contain">
+        <img src="/portfolio/cert/jlpt-n2.jpg" alt="JLPT N2 Certificate" class="max-w-full max-h-[80vh] object-contain" />
       </div>
     </div>
   </div>
 </Layout>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
-    // Certificate Modal Logic
+  function initPassionsScrollytelling() {
+    const scrollRoot = document.getElementById('passions-scroll-root');
+    if (!scrollRoot || scrollRoot.dataset.initialized === 'true') return;
+    scrollRoot.dataset.initialized = 'true';
+
+    // 1. JLPT Certificate Modal Logic
     const certModal = document.getElementById('certModal');
     const modalContent = document.getElementById('modalContent');
     const openBtn = document.getElementById('openCertModal');
+    const openPreviewBtn = document.getElementById('openCertPreview');
     const closeBtn = document.getElementById('closeCertModal');
 
     const showModal = () => {
@@ -191,7 +351,6 @@ const profileCarouselImages = [
         certModal.classList.remove('opacity-0');
         modalContent.classList.remove('scale-95');
       }, 10);
-      document.body.style.overflow = 'hidden';
     };
 
     const hideModal = () => {
@@ -200,18 +359,16 @@ const profileCarouselImages = [
       modalContent.classList.add('scale-95');
       setTimeout(() => {
         certModal.classList.add('hidden');
-        document.body.style.overflow = '';
       }, 300);
     };
 
-    if (certModal && openBtn && closeBtn) {
-      openBtn.addEventListener('click', showModal);
+    if (certModal && closeBtn) {
+      openBtn?.addEventListener('click', showModal);
+      openPreviewBtn?.addEventListener('click', showModal);
       closeBtn.addEventListener('click', hideModal);
 
       certModal.addEventListener('click', (e) => {
-        if (e.target === certModal) {
-          hideModal();
-        }
+        if (e.target === certModal) hideModal();
       });
 
       document.addEventListener('keydown', (e) => {
@@ -220,26 +377,492 @@ const profileCarouselImages = [
         }
       });
     }
-  });
+
+    // Subtle 2.5D mouse-tracking tilt on the JLPT N2 certificate card
+    const certTiltCard = document.getElementById('cert-tilt-card');
+    if (certTiltCard && openPreviewBtn) {
+      openPreviewBtn.addEventListener('pointermove', (e) => {
+        const rect = certTiltCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        certTiltCard.style.transform = `perspective(900px) rotateY(${(x * 8).toFixed(2)}deg) rotateX(${(-y * 8).toFixed(2)}deg) translateY(-4px)`;
+      });
+      openPreviewBtn.addEventListener('pointerleave', () => {
+        certTiltCard.style.transform = '';
+      });
+    }
+
+    // 2. Active Chapter Dot Indicator + Silky Smooth Full-Section Scrolling + Per-Section Reveal
+    const sections = Array.from(
+      scrollRoot.querySelectorAll<HTMLElement>('[data-story-section]')
+    );
+    const dotBtns = Array.from(
+      document.querySelectorAll<HTMLButtonElement>('#passions-dot-nav .story-dot-btn')
+    );
+    const backTopBtn = document.getElementById('passions-back-top-btn');
+
+    let currentSectionIndex = 0;
+    let isAnimatingScroll = false;
+    let scrollRafId = 0;
+    let wheelCooldownUntil = 0;
+
+    const easeInOutCubic = (t: number) =>
+      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    const setActiveDot = (activeIndex: number) => {
+      currentSectionIndex = activeIndex;
+      dotBtns.forEach((btn) => {
+        const idx = Number(btn.dataset.dotIndex);
+        btn.classList.toggle('is-active', idx === activeIndex);
+      });
+    };
+
+    const smoothScrollToSection = (index: number) => {
+      const clamped = Math.max(0, Math.min(sections.length - 1, index));
+      const target = sections[clamped];
+      if (!target) return;
+
+      if (scrollRafId) cancelAnimationFrame(scrollRafId);
+      isAnimatingScroll = true;
+      setActiveDot(clamped);
+
+      const startTop = scrollRoot.scrollTop;
+      const targetTop = target.offsetTop;
+      const distance = targetTop - startTop;
+      const duration = 760;
+      const startTime = performance.now();
+
+      const step = (now: number) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        scrollRoot.scrollTop = startTop + distance * easeInOutCubic(progress);
+
+        if (progress < 1) {
+          scrollRafId = requestAnimationFrame(step);
+        } else {
+          scrollRoot.scrollTop = targetTop;
+          isAnimatingScroll = false;
+          wheelCooldownUntil = performance.now() + 180;
+        }
+      };
+
+      scrollRafId = requestAnimationFrame(step);
+    };
+
+    setActiveDot(0);
+
+    dotBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.dotIndex || 0);
+        smoothScrollToSection(idx);
+      });
+    });
+
+    backTopBtn?.addEventListener('click', () => {
+      smoothScrollToSection(0);
+    });
+
+    const onGotoEvent = (e: Event) => {
+      const custom = e as CustomEvent<{ index: number }>;
+      if (typeof custom.detail?.index === 'number') {
+        smoothScrollToSection(custom.detail.index);
+      }
+    };
+    window.addEventListener('passions:goto-section', onGotoEvent);
+
+    // Desktop silky 1-scroll-per-section wheel handler (respects internal scroll on tall sections)
+    const onWheel = (e: WheelEvent) => {
+      if (window.innerWidth < 1024) return;
+      if (certModal && !certModal.classList.contains('hidden')) return;
+      const targetEl = e.target as HTMLElement | null;
+      if (targetEl?.closest('#ai-assistant-root')) return;
+
+      // Allow internal scrolling inside the Prefectures-by-Region list before switching chapters
+      const nestedList = targetEl?.closest('#prefectures-region-list') as HTMLElement | null;
+      if (nestedList && nestedList.scrollHeight > nestedList.clientHeight + 4) {
+        const atTop = nestedList.scrollTop <= 2;
+        const atBottom = nestedList.scrollTop + nestedList.clientHeight >= nestedList.scrollHeight - 2;
+        if ((e.deltaY < 0 && !atTop) || (e.deltaY > 0 && !atBottom)) {
+          return;
+        }
+      }
+
+      const delta = e.deltaY;
+      if (Math.abs(delta) < 12) return;
+
+      const now = performance.now();
+      if (isAnimatingScroll || now < wheelCooldownUntil) {
+        e.preventDefault();
+        return;
+      }
+
+      const activeSection = sections[currentSectionIndex];
+      if (!activeSection) return;
+
+      const sectionTop = activeSection.offsetTop;
+      const sectionBottom = sectionTop + activeSection.offsetHeight;
+      const viewTop = scrollRoot.scrollTop;
+      const viewBottom = viewTop + scrollRoot.clientHeight;
+      const isSectionTallerThanViewport = activeSection.offsetHeight > scrollRoot.clientHeight + 24;
+
+      if (delta > 0) {
+        if (isSectionTallerThanViewport && viewBottom < sectionBottom - 16) {
+          return;
+        }
+        if (currentSectionIndex < sections.length - 1) {
+          e.preventDefault();
+          smoothScrollToSection(currentSectionIndex + 1);
+        }
+      } else {
+        if (isSectionTallerThanViewport && viewTop > sectionTop + 16) {
+          return;
+        }
+        if (currentSectionIndex > 0) {
+          e.preventDefault();
+          smoothScrollToSection(currentSectionIndex - 1);
+        }
+      }
+    };
+
+    scrollRoot.addEventListener('wheel', onWheel, { passive: false });
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (window.innerWidth < 1024) return;
+      if (certModal && !certModal.classList.contains('hidden')) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        if (currentSectionIndex < sections.length - 1) {
+          e.preventDefault();
+          smoothScrollToSection(currentSectionIndex + 1);
+        }
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        if (currentSectionIndex > 0) {
+          e.preventDefault();
+          smoothScrollToSection(currentSectionIndex - 1);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const el = entry.target as HTMLElement;
+          if (entry.isIntersecting) {
+            el.classList.add('is-in-view');
+            if (!isAnimatingScroll && entry.intersectionRatio >= 0.35) {
+              setActiveDot(Number(el.dataset.storySection || 0));
+            }
+          }
+        });
+      },
+      {
+        root: scrollRoot,
+        threshold: [0.15, 0.35, 0.6],
+      }
+    );
+
+    sections.forEach((sec) => sectionObserver.observe(sec));
+
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        if (scrollRafId) cancelAnimationFrame(scrollRafId);
+        sectionObserver.disconnect();
+        scrollRoot.removeEventListener('wheel', onWheel);
+        window.removeEventListener('keydown', onKeyDown);
+        window.removeEventListener('passions:goto-section', onGotoEvent);
+      },
+      { once: true }
+    );
+  }
+
+  initPassionsScrollytelling();
+  document.addEventListener('astro:page-load', initPassionsScrollytelling);
 </script>
 
-<style>
-  .hide-scrollbar::-webkit-scrollbar { display: none; }
-  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+<style is:global>
+  /* Per-Section Staggered Reveal Animations */
+  .story-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(4px);
+    transition:
+      opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      filter 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
 
+  [data-story-section].is-in-view .story-reveal {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+
+  /* Chapter 02: Floating Kanji Watermark */
+  @keyframes kanjiFloat {
+    0%, 100% {
+      transform: translateY(-50%) translateX(0);
+    }
+    50% {
+      transform: translateY(calc(-50% - 14px)) translateX(6px);
+    }
+  }
+
+  .kanji-float {
+    animation: kanjiFloat 9s ease-in-out infinite;
+  }
+
+  /* Chapter 02: Animated JLPT N5 -> N2 Progression Stepper */
+  .jlpt-step-badge {
+    background-color: #fff9f2;
+    color: #8e867c;
+    border-color: #e2d8ce;
+  }
+
+  html.dark .jlpt-step-badge {
+    background-color: #2e2c29;
+    color: #a8a196;
+    border-color: #4a4640;
+  }
+
+  [data-story-section].is-in-view .jlpt-track-fill {
+    width: 100%;
+    transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1) 350ms;
+  }
+
+  [data-story-section].is-in-view .jlpt-step .jlpt-step-badge {
+    background-color: #fff3ec;
+    color: #eb5e28;
+    border-color: #eb5e28;
+    transition-delay: var(--step-delay, 350ms);
+  }
+
+  html.dark [data-story-section].is-in-view .jlpt-step .jlpt-step-badge {
+    background-color: rgba(235, 94, 40, 0.22);
+    color: #ff8c52;
+    border-color: #eb5e28;
+  }
+
+  [data-story-section].is-in-view .jlpt-step-final .jlpt-step-badge {
+    background-color: #eb5e28;
+    color: #ffffff;
+    border-color: #eb5e28;
+    box-shadow: 0 0 0 6px rgba(235, 94, 40, 0.22), 0 8px 20px rgba(235, 94, 40, 0.35);
+    transition-delay: var(--step-delay, 1000ms);
+  }
+
+  /* Chapter 02: 3D Unfold Reveal + Gentle Continuous Float + Repeating Foil Sheen on Certificate */
+  .cert-3d-reveal {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-12deg) rotateX(6deg) translateY(30px) scale(0.92);
+    filter: blur(5px);
+    transition:
+      opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 180ms,
+      transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 180ms,
+      filter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+  }
+
+  [data-story-section].is-in-view .cert-3d-reveal {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) rotateX(0deg) translateY(0) scale(1);
+    filter: blur(0);
+  }
+
+  @keyframes certFloat {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+
+  .cert-float-wrap {
+    animation: certFloat 5.5s ease-in-out infinite;
+  }
+
+  .cert-float-wrap:hover {
+    animation-play-state: paused;
+  }
+
+  .cert-sheen {
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.6) 48%,
+      rgba(255, 210, 170, 0.35) 54%,
+      transparent 80%
+    );
+    transform: translateX(-140%);
+  }
+
+  [data-story-section].is-in-view .cert-sheen {
+    animation: certSheenSweep 4.8s cubic-bezier(0.22, 1, 0.36, 1) 0.7s infinite;
+  }
+
+  @keyframes certSheenSweep {
+    0% {
+      transform: translateX(-140%);
+    }
+    28%, 100% {
+      transform: translateX(140%);
+    }
+  }
+
+  /* Chapter 04: Finale Watermark Float, Emblem Pulse/Orbit, & Spring Social Cards */
+  @keyframes kanjiFinaleFloat {
+    0%, 100% {
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      transform: translateY(-12px) scale(1.02);
+    }
+  }
+
+  .kanji-finale-float {
+    animation: kanjiFinaleFloat 10s ease-in-out infinite;
+  }
+
+  .finale-emblem-reveal {
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+    filter: blur(4px);
+    transition:
+      opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 80ms,
+      transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 80ms,
+      filter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+  }
+
+  [data-story-section].is-in-view .finale-emblem-reveal {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+
+  .finale-emblem-float {
+    animation: certFloat 5s ease-in-out infinite;
+  }
+
+  @keyframes finalePulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    100% {
+      transform: scale(1.24);
+      opacity: 0;
+    }
+  }
+
+  .finale-pulse-ring {
+    animation: finalePulse 3.2s ease-out infinite;
+  }
+
+  @keyframes finaleOrbit {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .finale-orbit-ring {
+    animation: finaleOrbit 26s linear infinite;
+  }
+
+  .social-card-reveal {
+    opacity: 0;
+    transform: translateY(26px) scale(0.92);
+    filter: blur(3px);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.75s cubic-bezier(0.34, 1.4, 0.64, 1),
+      filter 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+    transition-delay: var(--social-delay, 0ms), var(--social-delay, 0ms), var(--social-delay, 0ms), 0ms, 0ms;
+  }
+
+  [data-story-section].is-in-view .social-card-reveal {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+
+  .social-hover-shine {
+    background: linear-gradient(
+      120deg,
+      transparent 25%,
+      rgba(255, 255, 255, 0.45) 50%,
+      transparent 75%
+    );
+    transform: translateX(-140%);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group\/link:hover .social-hover-shine {
+    transform: translateX(140%);
+  }
+
+  /* Active Right-Side Progress Dot */
+  .story-dot-btn.is-active .story-dot-circle {
+    background-color: #eb5e28;
+    transform: scale(1.3);
+    box-shadow: 0 0 0 4px rgba(235, 94, 40, 0.2);
+  }
+
+  /* Dual Vertical Filmstrip Animations (Desktop Chapter 02) */
+  @keyframes filmstripUp {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-50%);
+    }
+  }
+
+  @keyframes filmstripDown {
+    from {
+      transform: translateY(-50%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .animate-filmstrip-up {
+    animation: filmstripUp 26s linear infinite;
+  }
+
+  .animate-filmstrip-down {
+    animation: filmstripDown 28s linear infinite;
+  }
+
+  .filmstrip-mask {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
+  }
+
+  /* Mobile Horizontal Marquee Animation */
   @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
   }
 
   .animate-marquee {
-    /* The animation duration is calculated based on the number of images to keep the speed consistent */
-    /* 5 images * 8s per image = 40s total duration */
-    animation: marquee 30s linear infinite;
+    animation: marquee 28s linear infinite;
   }
 
   .marquee-mask {
-    -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
-    mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 16%, black 84%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 16%, black 84%, transparent);
   }
 </style>
