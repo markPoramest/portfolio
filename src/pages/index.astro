@@ -71,14 +71,17 @@ const socialLinks = [
     <div class="container mx-auto max-w-6xl px-3.5 sm:px-6 relative z-10 flex-1 min-h-0 flex flex-col lg:flex-none">
       <div class="flex flex-col flex-1 min-h-0 gap-2.5 sm:gap-4 lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center lg:flex-none">
         <!-- LEFT COLUMN (~40%): Identity & Real Profile Showcase -->
-        <section class="shrink-0 lg:col-span-5 flex flex-col items-center text-center">
-          <!-- Headline -->
-          <h1 class="hero-enter text-2xl sm:text-4xl xl:text-[42px] font-bold tracking-tight leading-tight text-[#1F1F1F] dark:text-tokyo-text" style="animation-delay: 40ms;">
-            こんにちは、I'm <span class="text-[#EB5E28]">Mark</span>
+        <section id="hero-identity-col" class="shrink-0 lg:col-span-5 flex flex-col items-center text-center will-change-transform">
+          <!-- Headline (Live-Typed Large at Center, Scales Smoothly to Normal on Split) -->
+          <h1
+            id="hero-headline"
+            class="text-2xl sm:text-4xl xl:text-[42px] font-bold tracking-tight leading-tight text-[#1F1F1F] dark:text-tokyo-text min-h-[1.25em] whitespace-nowrap will-change-transform"
+          >
+            <span id="hero-type-jp">こんにちは、</span><span id="hero-type-en">I'm </span><span id="hero-type-name" class="text-[#EB5E28]">Mark</span><span id="hero-type-caret" class="hidden inline-block w-[3px] h-[0.86em] ml-1 align-[-0.08em] bg-[#EB5E28] rounded-full ai-stream-caret"></span>
           </h1>
 
           <!-- Role & Location -->
-          <p class="hero-enter mt-1 mb-0 lg:mt-2 lg:mb-5 text-xs sm:text-base font-medium text-[#4A4440] dark:text-tokyo-text/90" style="animation-delay: 110ms;">
+          <p id="hero-subtitle" class="mt-1 mb-0 lg:mt-2 lg:mb-5 text-xs sm:text-base font-medium text-[#4A4440] dark:text-tokyo-text/90">
             Senior Software Engineer based in Bangkok.
           </p>
 
@@ -86,8 +89,7 @@ const socialLinks = [
           <div
             id="hero-mascot-stage"
             data-state="idle"
-            class="hero-enter-portrait hidden lg:flex flex-col items-center justify-center mt-2 mb-6 w-full select-none"
-            style="animation-delay: 160ms;"
+            class="hidden lg:flex flex-col items-center justify-center mt-2 mb-6 w-full select-none"
           >
             <!-- Real Profile Photo Frame -->
             <div
@@ -123,14 +125,14 @@ const socialLinks = [
           </div>
 
           <!-- Social Link Pills (Desktop: directly below portrait, single row) -->
-          <div class="hidden lg:flex flex-nowrap items-center justify-center gap-2">
+          <div id="hero-social-pills" class="hidden lg:flex flex-nowrap items-center justify-center gap-2">
             {socialLinks.map((link, idx) => (
               <a
                 href={link.href}
                 target={link.external ? '_blank' : undefined}
                 rel={link.external ? 'noopener noreferrer' : undefined}
-                style={`animation-delay: ${260 + idx * 50}ms;`}
-                class="hero-pill-enter inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 bg-white/90 dark:bg-tokyo-surface/85 text-[#4A4440] dark:text-tokyo-secondary border border-[#E8DFD5] dark:border-tokyo-secondary/20 hover:border-[#EB5E28] hover:text-[#EB5E28] dark:hover:border-tokyo-accent dark:hover:text-tokyo-accent hover:-translate-y-0.5 hover:shadow-sm transition-all"
+                style={`--pill-delay: ${220 + idx * 65}ms;`}
+                class="hero-social-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 bg-white/90 dark:bg-tokyo-surface/85 text-[#4A4440] dark:text-tokyo-secondary border border-[#E8DFD5] dark:border-tokyo-secondary/20 hover:border-[#EB5E28] hover:text-[#EB5E28] dark:hover:border-tokyo-accent dark:hover:text-tokyo-accent hover:-translate-y-0.5 hover:shadow-sm transition-all"
               >
                 <Fragment set:html={link.icon} />
                 <span>{link.label}</span>
@@ -140,7 +142,7 @@ const socialLinks = [
         </section>
 
         <!-- RIGHT COLUMN (~60%): Elevated Interactive AI Agent Panel with Luminous Aura -->
-        <section class="hero-enter-chat flex-1 min-h-0 lg:flex-none lg:col-span-7 flex flex-col" style="animation-delay: 160ms;">
+        <section id="hero-chat-col" class="flex-1 min-h-0 lg:flex-none lg:col-span-7 flex flex-col will-change-transform">
           <div class="relative flex-1 min-h-0 flex flex-col lg:block">
             <!-- Soft Subtle Full-Perimeter Warm Aura Behind Card (Idle) -->
             <div class="ai-panel-aura absolute -inset-3 rounded-[28px] pointer-events-none"></div>
@@ -320,66 +322,135 @@ const socialLinks = [
       </div>
     </div>
   </div>
+
+  <!-- Synchronous pre-paint guard: hides split-screen elements before first pixel paints on fresh load/refresh (skips on in-app nav back!) -->
+  <script is:inline>
+    (function () {
+      if (window.__markHomeIntroSeen) return;
+      try {
+        var raw = sessionStorage.getItem('mark_portfolio_ai_chat_v1');
+        var hasHistory = raw && JSON.parse(raw).length > 0;
+        if (hasHistory) return;
+      } catch (e) {}
+      var studio = document.getElementById('home-ai-studio');
+      if (!studio) return;
+      studio.dataset.landingStage = 'intro';
+      var jp = document.getElementById('hero-type-jp');
+      var en = document.getElementById('hero-type-en');
+      var nm = document.getElementById('hero-type-name');
+      if (jp) jp.textContent = '';
+      if (en) en.textContent = '';
+      if (nm) nm.textContent = '';
+    })();
+  </script>
 </Layout>
 
 <style is:global>
-  /* Choreographed First-Load Entrance Animations */
-  .hero-enter {
-    opacity: 0;
-    transform: translateY(22px);
-    filter: blur(4px);
-    animation: heroEnterReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  /* Choreographed Centered Typing -> Split-Screen Reveal Transitions */
+  #hero-headline {
+    transform-origin: center center;
+    transition: transform 1250ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .hero-enter-portrait {
+  #hero-subtitle,
+  #hero-mascot-stage {
+    transition:
+      opacity 1.25s cubic-bezier(0.16, 1, 0.3, 1) 260ms,
+      transform 1.35s cubic-bezier(0.16, 1, 0.3, 1) 260ms,
+      filter 1.25s cubic-bezier(0.16, 1, 0.3, 1) 260ms;
+  }
+
+  #hero-chat-col {
+    transition:
+      opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1) 260ms,
+      transform 1.25s cubic-bezier(0.16, 1, 0.3, 1) 260ms,
+      filter 1.05s cubic-bezier(0.16, 1, 0.3, 1) 260ms;
+  }
+
+  #hero-social-pills .hero-social-pill {
+    transition:
+      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  /* Hide top navbar cleanly during Beats 1 & 2, then glide down smoothly in Beat 3 */
+  body:has(#home-ai-studio[data-landing-stage="intro"]) #main-header,
+  body:has(#home-ai-studio[data-landing-stage="intro-portrait"]) #main-header {
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
+    transition: none;
+  }
+
+  body:has(#home-ai-studio[data-landing-stage="split"]) #main-header {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    transition:
+      opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) 180ms,
+      transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 180ms;
+  }
+
+  /* Phase 1: Centered typing intro — subtitle, portrait, social pills & chatbox hidden */
+  #home-ai-studio[data-landing-stage="intro"] #hero-subtitle {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(3px);
+  }
+
+  #home-ai-studio[data-landing-stage="intro"] #hero-mascot-stage {
     opacity: 0;
     transform: translateY(18px) scale(0.92);
     filter: blur(4px);
-    animation: heroPortraitReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  .hero-enter-chat {
-    opacity: 0;
-    transform: translateY(28px) scale(0.97);
-    filter: blur(4px);
-    animation: heroChatReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  .hero-pill-enter {
+  #home-ai-studio[data-landing-stage="intro"] #hero-social-pills .hero-social-pill,
+  #home-ai-studio[data-landing-stage="intro-portrait"] #hero-social-pills .hero-social-pill {
     opacity: 0;
     transform: translateY(12px) scale(0.94);
-    animation: heroPillReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    pointer-events: none;
   }
 
-  @keyframes heroEnterReveal {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-      filter: blur(0);
+  #home-ai-studio[data-landing-stage="intro"] #hero-chat-col,
+  #home-ai-studio[data-landing-stage="intro-portrait"] #hero-chat-col {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+    filter: blur(4px);
+    pointer-events: none;
+    transition: none;
+  }
+
+  @media (min-width: 1024px) {
+    #home-ai-studio[data-landing-stage="intro"] #hero-chat-col,
+    #home-ai-studio[data-landing-stage="intro-portrait"] #hero-chat-col {
+      transform: translateX(40px) scale(0.96);
     }
   }
 
-  @keyframes heroPortraitReveal {
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      filter: blur(0);
-    }
+  /* Phase 1b: Subtitle + portrait fade/scale in while still centered */
+  #home-ai-studio[data-landing-stage="intro-portrait"] #hero-subtitle,
+  #home-ai-studio[data-landing-stage="intro-portrait"] #hero-mascot-stage {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
   }
 
-  @keyframes heroChatReveal {
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      filter: blur(0);
-    }
+  /* Phase 2: Identity glides left; social pills stagger-pop; chatbox glides in on right */
+  #home-ai-studio[data-landing-stage="split"] #hero-social-pills .hero-social-pill {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    transition-delay: var(--pill-delay, 0ms), var(--pill-delay, 0ms), 0ms, 0ms, 0ms;
   }
 
-  @keyframes heroPillReveal {
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+  #home-ai-studio[data-landing-stage="split"] #hero-chat-col {
+    opacity: 1;
+    transform: translateX(0) translateY(0) scale(1);
+    filter: blur(0);
+    pointer-events: auto;
   }
 
   /* Staggered Starter Card Reveal After Welcome Greeting Types In */
@@ -647,6 +718,12 @@ const socialLinks = [
     });
 
     const proxyUrl = (studio.dataset.proxyUrl || '').trim();
+    const identityCol = document.getElementById('hero-identity-col');
+    const headlineEl = document.getElementById('hero-headline');
+    const typeJpEl = document.getElementById('hero-type-jp');
+    const typeEnEl = document.getElementById('hero-type-en');
+    const typeNameEl = document.getElementById('hero-type-name');
+    const typeCaretEl = document.getElementById('hero-type-caret');
     const messagesEl = document.getElementById('home-ai-messages');
     const welcomeEl = document.getElementById('home-ai-welcome');
     const welcomeTextEl = document.getElementById('home-ai-welcome-text');
@@ -659,11 +736,19 @@ const socialLinks = [
     const navCancelBtn = document.getElementById('home-ai-nav-cancel');
     const navNowBtn = document.getElementById('home-ai-nav-now');
 
-    // Trigger one-shot 360° luminous aura sweep on page entry, settling in the top-right corner
-    studio.dataset.introSweep = 'true';
-    const introSweepTimer = setTimeout(() => {
-      delete studio.dataset.introSweep;
-    }, 1550);
+    const landingTimers: ReturnType<typeof setTimeout>[] = [];
+    const scheduleLanding = (fn: () => void, ms: number) => {
+      const id = setTimeout(fn, ms);
+      landingTimers.push(id);
+      return id;
+    };
+
+    const triggerIntroAuraSweep = () => {
+      studio.dataset.introSweep = 'true';
+      scheduleLanding(() => {
+        delete studio.dataset.introSweep;
+      }, 1550);
+    };
 
     // Profile Showcase elements
     const mascotStage = document.getElementById('hero-mascot-stage');
@@ -834,27 +919,143 @@ const socialLinks = [
       input.placeholder = placeholders[placeholderIdx];
     }, 3500);
 
-    // Hydrate existing session history if returning from a subpage,
-    // otherwise live-type Mark's welcome greeting and stagger-pop the 4 topic cards
-    if (history.length > 0) {
-      welcomeEl?.classList.add('hidden');
-      history.forEach((m) => renderBubble(m, false));
-    } else if (welcomeTextEl && starterGridEl) {
-      starterGridEl.classList.add('welcome-cards-pending');
-      welcomeTextEl.innerHTML = '';
-      setTimeout(() => {
-        if (history.length > 0 || welcomeEl?.classList.contains('hidden')) return;
-        stopWelcomeStream = streamMarkdownReply(
-          welcomeTextEl,
-          WELCOME_GREETING,
-          () => {},
-          () => {
-            stopWelcomeStream = null;
-            starterGridEl.classList.remove('welcome-cards-pending');
-            starterGridEl.classList.add('welcome-cards-ready');
-          }
-        );
-      }, 420);
+    const startWelcomeTyping = () => {
+      if (!welcomeTextEl || !starterGridEl) return;
+      if (history.length > 0 || welcomeEl?.classList.contains('hidden')) return;
+      stopWelcomeStream = streamMarkdownReply(
+        welcomeTextEl,
+        WELCOME_GREETING,
+        () => {},
+        () => {
+          stopWelcomeStream = null;
+          starterGridEl.classList.remove('welcome-cards-pending');
+          starterGridEl.classList.add('welcome-cards-ready');
+        }
+      );
+    };
+
+    const win = window as Window & { __markHomeIntroSeen?: boolean };
+    const introAlreadySeen = Boolean(win.__markHomeIntroSeen);
+
+    // Skip intro choreography if returning from another page via in-app navigation (or if chat history exists),
+    // while still playing cleanly on a full page load / browser refresh!
+    if (introAlreadySeen || history.length > 0) {
+      win.__markHomeIntroSeen = true;
+      studio.dataset.landingStage = 'ready';
+      if (history.length > 0) {
+        welcomeEl?.classList.add('hidden');
+        history.forEach((m) => renderBubble(m, false));
+      } else {
+        if (welcomeTextEl) welcomeTextEl.innerHTML = formatSafeMarkdown(WELCOME_GREETING);
+        starterGridEl?.classList.remove('welcome-cards-pending');
+        starterGridEl?.classList.add('welcome-cards-ready');
+      }
+    } else {
+      win.__markHomeIntroSeen = true;
+      starterGridEl?.classList.add('welcome-cards-pending');
+      if (welcomeTextEl) welcomeTextEl.innerHTML = '';
+
+      // Phase 1: Position "こんにちは、I'm Mark" dead-center BOTH horizontally & vertically on screen (FLIP)
+      studio.dataset.landingStage = 'intro';
+      const isDesktop = window.innerWidth >= 1024;
+      if (isDesktop && identityCol) {
+        identityCol.style.transition = 'none';
+        identityCol.style.transform = 'translateX(0px)';
+        const rect = identityCol.getBoundingClientRect();
+        const centerDx = window.innerWidth / 2 - (rect.left + rect.width / 2);
+        identityCol.style.transform = `translateX(${centerDx.toFixed(1)}px)`;
+      }
+      if (headlineEl) {
+        headlineEl.style.transition = 'none';
+        headlineEl.style.transform = 'none';
+        const hRect = headlineEl.getBoundingClientRect();
+        const centerDy = window.innerHeight / 2 - (hRect.top + hRect.height / 2);
+        const introScale = isDesktop ? 1.55 : 1.25;
+        headlineEl.style.transform = `translateY(${centerDy.toFixed(1)}px) scale(${introScale})`;
+      }
+
+      // Live-type "こんにちは、" -> pause -> "I'm " -> "Mark"
+      if (typeJpEl && typeEnEl && typeNameEl && typeCaretEl) {
+        const segJp = 'こんにちは、';
+        const segEn = "I'm ";
+        const segName = 'Mark';
+        typeJpEl.textContent = '';
+        typeEnEl.textContent = '';
+        typeNameEl.textContent = '';
+        typeCaretEl.classList.remove('hidden');
+
+        const typeChars = (
+          el: HTMLElement,
+          text: string,
+          speedMs: number,
+          onDone: () => void
+        ) => {
+          let i = 0;
+          const next = () => {
+            i++;
+            el.textContent = text.slice(0, i);
+            if (i < text.length) {
+              scheduleLanding(next, speedMs);
+            } else {
+              onDone();
+            }
+          };
+          scheduleLanding(next, speedMs);
+        };
+
+        scheduleLanding(() => {
+          typeChars(typeJpEl, segJp, 75, () => {
+            // Brief expressive pause after こんにちは、
+            scheduleLanding(() => {
+              typeChars(typeEnEl, segEn, 55, () => {
+                typeChars(typeNameEl, segName, 65, () => {
+                  // Beat 2 (intro-portrait): Zoom headline out smoothly & lift up to its slot
+                  // while subtitle & circular portrait appear cleanly right in the center of the screen!
+                  scheduleLanding(() => {
+                    typeCaretEl.classList.add('hidden');
+                    if (headlineEl) {
+                      headlineEl.style.transition =
+                        'transform 820ms cubic-bezier(0.16, 1, 0.3, 1)';
+                      headlineEl.style.transform = 'translateY(0px) scale(1)';
+                    }
+                    studio.dataset.landingStage = 'intro-portrait';
+
+                    // Beat 3 (split): Glide the complete centered identity smoothly to the left
+                    // while revealing Social Link pills & the AI Chatbox on the right!
+                    scheduleLanding(() => {
+                      if (isDesktop && identityCol) {
+                        identityCol.style.transition =
+                          'transform 1250ms cubic-bezier(0.16, 1, 0.3, 1)';
+                        identityCol.style.transform = 'translateX(0px)';
+                      }
+                      studio.dataset.landingStage = 'split';
+                      triggerIntroAuraSweep();
+
+                      // Phase 3: Live-type AI welcome greeting once chatbox settles
+                      scheduleLanding(() => {
+                        if (identityCol) {
+                          identityCol.style.transition = '';
+                          identityCol.style.transform = '';
+                        }
+                        if (headlineEl) {
+                          headlineEl.style.transition = '';
+                          headlineEl.style.transform = '';
+                        }
+                        studio.dataset.landingStage = 'ready';
+                        startWelcomeTyping();
+                      }, 1050);
+                    }, isDesktop ? 1100 : 850);
+                  }, 320);
+                });
+              });
+            }, 240);
+          });
+        }, 160);
+      } else {
+        studio.dataset.landingStage = 'ready';
+        triggerIntroAuraSweep();
+        scheduleLanding(startWelcomeTyping, 360);
+      }
     }
 
     const sendMessage = async (text: string) => {
@@ -981,7 +1182,7 @@ const socialLinks = [
     document.addEventListener(
       'astro:before-swap',
       () => {
-        clearTimeout(introSweepTimer);
+        landingTimers.forEach((id) => clearTimeout(id));
         clearInterval(placeholderTimer);
         if (stopWelcomeStream) stopWelcomeStream();
         if (stopActiveStream) stopActiveStream();
