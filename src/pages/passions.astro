@@ -184,7 +184,7 @@ const storyNavDots = [
             id="travel-footprint-title"
             class="text-2xl sm:text-3xl font-black tracking-tight text-[#1F1F1F] dark:text-tokyo-text cursor-default select-none"
           >
-            Interactive <span class="text-[#EB5E28]">Japan Map</span>
+            Japan Travel <span class="text-[#EB5E28]">Footprint</span>
           </h2>
           <p class="mt-1 text-xs sm:text-sm font-medium text-[#5C544E] dark:text-tokyo-secondary">
             Hover or tap any of the <strong class="text-[#EB5E28]">{visitedPrefectureNames.length} visited prefectures</strong> to explore by region.
@@ -641,12 +641,13 @@ const storyNavDots = [
   }
 
   html.dark [data-story-section].is-in-view .jlpt-step .jlpt-step-badge {
-    background-color: rgba(235, 94, 40, 0.22);
-    color: #ff8c52;
+    background-color: #3d281f;
+    color: #ff9f68;
     border-color: #eb5e28;
   }
 
-  [data-story-section].is-in-view .jlpt-step-final .jlpt-step-badge {
+  [data-story-section].is-in-view .jlpt-step-final .jlpt-step-badge,
+  html.dark [data-story-section].is-in-view .jlpt-step-final .jlpt-step-badge {
     background-color: #eb5e28;
     color: #ffffff;
     border-color: #eb5e28;
